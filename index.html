@@ -1,0 +1,1916 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Wolf's Christmas Read-Along — Twelve Stories</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #faf4e6;
+        --paper-2: #f3ead3;
+        --ink: #2b2118;
+        --ink-soft: #5c4f3d;
+        --burgundy: #5e1f24;
+        --burgundy-bright: #8a2f36;
+        --pine: #1f4d3a;
+        --gold: #b8860b;
+        --gold-soft: #e9cf8f;
+        --card: #fffdf6;
+        --line: #d9c9a3;
+        --hl: #cfe5bd;
+        --hl-current: #e53935;
+        --shadow: 0 10px 30px rgba(59, 38, 12, 0.18);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #131c17;
+          --paper-2: #0e1511;
+          --ink: #f0e7d3;
+          --ink-soft: #c4b694;
+          --burgundy: #a04a50;
+          --burgundy-bright: #c06a70;
+          --pine: #7fbfa3;
+          --gold: #d9ab3c;
+          --gold-soft: #6b5518;
+          --card: #1c2820;
+          --line: #3d4a3c;
+          --hl: #2f4d2a;
+          --hl-current: #8e2323;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--paper);
+        background-image: radial-gradient(ellipse at top, var(--paper-2), var(--paper) 65%);
+        color: var(--ink);
+        font-family: "EB Garamond", Georgia, serif;
+        font-size: 19px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      button { min-height: 44px; font-family: inherit; cursor: pointer; }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; position: relative; }
+
+      /* ---------- Library shelf ---------- */
+      .shelf-head { text-align: center; margin-bottom: 12px; }
+      .shelf-head .shelf-title {
+        font-family: "Mountains of Christmas", "EB Garamond", serif;
+        font-size: clamp(30px, 7vw, 40px); color: var(--burgundy); margin: 0 0 2px; line-height: 1.1;
+      }
+      .shelf-head p { margin: 0; color: var(--ink-soft); font-size: 17px; font-style: italic; }
+      .wolf-mark {
+        width: 1.2em; height: 0.83em; vertical-align: -0.18em;
+        display: inline-block; color: var(--gold);
+      }
+      .shelf-title .wolf-mark { width: 1.25em; height: 0.86em; margin-right: 6px; }
+      .byline .wolf-mark { margin-left: 4px; }
+      .shelf {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px; margin-bottom: 26px;
+      }
+      .shelf button {
+        background: var(--card); border: 2px solid var(--line); border-radius: 14px;
+        padding: 0 0 10px; overflow: hidden; text-align: center; color: var(--ink);
+        box-shadow: 0 4px 14px rgba(59, 38, 12, 0.10); min-height: 0;
+        display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch;
+      }
+      .shelf button img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--paper-2); flex: 0 0 auto; }
+      .shelf button .s-num {
+        display: block; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--gold); font-weight: 700; margin: 8px 8px 0;
+      }
+      .shelf button .s-title {
+        display: block; font-family: "Mountains of Christmas", serif; font-size: 21px;
+        line-height: 1.15; color: var(--burgundy); margin: 2px 8px 0;
+      }
+      .shelf button .s-author { display: block; font-size: 14.5px; color: var(--ink-soft); margin: 2px 8px 0; }
+      .shelf button.here { border-color: var(--burgundy); outline: 2px solid var(--gold-soft); }
+
+      /* ---------- Continuous play toggle ---------- */
+      .cont-row { text-align: center; margin: 4px 0 20px; }
+      .cont-btn {
+        border: 2px solid var(--gold); background: var(--card); color: var(--burgundy);
+        border-radius: 999px; font-size: 18px; font-weight: 600; padding: 10px 22px;
+        min-height: 50px; display: inline-flex; align-items: center; gap: 10px;
+        box-shadow: 0 4px 14px rgba(59, 38, 12, 0.10);
+      }
+      @media (prefers-color-scheme: dark) { .cont-btn { color: var(--gold-soft); } }
+      .cont-btn .cont-ico { font-size: 20px; line-height: 1; color: var(--gold); }
+      .cont-btn .cont-state {
+        background: var(--paper-2); color: var(--ink-soft); border-radius: 999px;
+        padding: 2px 12px; font-size: 15px; font-weight: 700; letter-spacing: 0.06em;
+      }
+      .cont-btn.on { background: var(--burgundy); border-color: var(--burgundy); color: #fdf6e3; }
+      .cont-btn.on .cont-ico { color: var(--gold-soft); }
+      .cont-btn.on .cont-state { background: var(--gold-soft); color: var(--burgundy); }
+
+      /* ---------- Story head ---------- */
+      .story-head { text-align: center; padding-top: 4px; margin-bottom: 18px; }
+      .story-chip {
+        display: inline-block; border: 1.5px solid var(--gold); color: var(--burgundy);
+        border-radius: 999px; padding: 4px 16px; font-size: 15px; letter-spacing: 0.14em;
+        text-transform: uppercase; font-weight: 600; background: var(--card);
+      }
+      @media (prefers-color-scheme: dark) { .story-chip { color: var(--gold-soft); } }
+      h1.title {
+        font-family: "Mountains of Christmas", "EB Garamond", serif;
+        font-size: clamp(38px, 9vw, 54px); line-height: 1.05; margin: 12px 0 4px;
+        color: var(--burgundy); font-weight: 700;
+      }
+      .also-known { font-style: italic; color: var(--ink-soft); margin: 0 0 4px; font-size: 19px; }
+      .byline { margin: 0 0 8px; font-size: 18px; }
+      .byline strong { color: var(--pine); }
+      .listen-note { color: var(--ink-soft); font-size: 17px; margin: 0 auto; max-width: 48ch; }
+      .begin-btn {
+        background: var(--burgundy); color: #fdf6e3; border: none; border-radius: 999px;
+        font-size: 22px; font-weight: 600; padding: 14px 34px; min-height: 56px;
+        box-shadow: var(--shadow); display: inline-flex; align-items: center; gap: 12px;
+      }
+      .begin-btn:active { background: var(--burgundy-bright); }
+      .begin-btn .tri {
+        width: 0; height: 0; border-left: 15px solid var(--gold-soft);
+        border-top: 9px solid transparent; border-bottom: 9px solid transparent;
+      }
+      @media (prefers-color-scheme: dark) { .begin-btn .tri { border-left-color: #ffe9a8; } }
+
+      /* ---------- Reader ---------- */
+      .reader { display: block; }
+      .page-card {
+        background: var(--card); border: 2px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .page-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: var(--paper-2); }
+      .verse { padding: 22px 22px 26px; font-size: clamp(20px, 5.4vw, 25px); line-height: 1.65; }
+      .verse .line { display: block; }
+      .verse .w { border-radius: 5px; padding: 0 1px; transition: background 0.15s ease; cursor: pointer; }
+      .verse .w.read { background: var(--hl); }
+      .verse .w.now { background: var(--hl-current); font-weight: 600; box-shadow: inset 0 -3px 0 var(--pine); }
+      @media (prefers-color-scheme: dark) { .verse .w.now { color: #fff8e1; } }
+
+      .page-meta {
+        display: flex; justify-content: space-between; align-items: baseline;
+        margin: 18px 2px 10px; color: var(--ink-soft); font-size: 17px;
+      }
+      .page-meta .pnum { font-weight: 600; color: var(--burgundy); letter-spacing: 0.04em; }
+      @media (prefers-color-scheme: dark) { .page-meta .pnum { color: var(--gold-soft); } }
+
+      .seek-row { display: flex; align-items: center; gap: 10px; margin: 4px 0 14px; }
+      .seek-row .t { font-size: 15px; color: var(--ink-soft); min-width: 38px; text-align: center; font-variant-numeric: tabular-nums; }
+      input[type="range"] { flex: 1; accent-color: var(--burgundy); height: 36px; }
+
+      .controls { display: flex; align-items: center; justify-content: center; gap: 14px; }
+      .ctl {
+        border: 2px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 999px; font-size: 18px; font-weight: 600; padding: 8px 20px;
+      }
+      .ctl:disabled { opacity: 0.4; cursor: default; }
+      .play-btn {
+        width: 74px; height: 74px; min-height: 74px; border-radius: 50%; border: none;
+        background: var(--burgundy); color: #fdf6e3; box-shadow: var(--shadow);
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .play-btn .tri {
+        width: 0; height: 0; border-left: 24px solid var(--gold-soft);
+        border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px;
+      }
+      @media (prefers-color-scheme: dark) { .play-btn .tri { border-left-color: #ffe9a8; } }
+      .play-btn .pause-bars { display: none; gap: 7px; }
+      .play-btn .pause-bars i { display: block; width: 9px; height: 30px; background: var(--gold-soft); border-radius: 2px; }
+      @media (prefers-color-scheme: dark) { .play-btn .pause-bars i { background: #ffe9a8; } }
+      .play-btn.playing .tri { display: none; }
+      .play-btn.playing .pause-bars { display: flex; }
+
+      .dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+      .dots button {
+        width: 36px; height: 36px; min-height: 36px; border-radius: 50%; border: 2px solid var(--line);
+        background: var(--card); color: var(--ink-soft); font-size: 15px; font-weight: 600; padding: 0;
+      }
+      .dots button.here { background: var(--burgundy); border-color: var(--burgundy); color: #fdf6e3; }
+
+      /* ---------- End card ---------- */
+      .end-card { display: none; text-align: center; padding: 34px 22px 10px; }
+      .end-card.on { display: block; }
+      .end-card .end-title {
+        font-family: "Mountains of Christmas", serif; font-size: clamp(38px, 9vw, 54px);
+        color: var(--burgundy); margin: 0 0 6px; line-height: 1.1;
+      }
+      .end-card .end-line { font-size: 22px; font-style: italic; margin: 0 0 22px; }
+
+      /* ---------- Farewell from Ink & Remedy ---------- */
+      .farewell {
+        margin-top: 44px; text-align: center; background: var(--card);
+        border: 2px solid var(--gold); border-radius: 18px; box-shadow: var(--shadow);
+        padding: 36px 26px 34px;
+      }
+      .farewell .farewell-star { font-size: 30px; color: var(--gold); margin: 0 0 4px; line-height: 1; }
+      .farewell .farewell-title {
+        font-family: "Mountains of Christmas", serif; font-size: clamp(30px, 7vw, 42px);
+        color: var(--burgundy); margin: 0 0 14px; line-height: 1.15;
+      }
+      .farewell p { font-size: 20px; line-height: 1.6; margin: 0 auto 14px; max-width: 52ch; }
+      .farewell .farewell-sign { font-style: italic; color: var(--ink-soft); margin-bottom: 22px; }
+      .farewell .farewell-sign span { color: var(--burgundy); font-weight: 600; font-style: normal; }
+      @media (prefers-color-scheme: dark) { .farewell .farewell-sign span { color: var(--gold-soft); } }
+      .farewell .farewell-art {
+        width: 100%; display: block; border-radius: 10px; margin: 0 0 18px;
+        border: 2px solid var(--gold-soft);
+      }
+      .farewell .farewell-close-row { margin: 16px 0 0; }
+
+      /* ---------- Meet the mascots ---------- */
+      .mascots { margin-top: 44px; }
+      .mascots .mascots-title {
+        font-family: "Mountains of Christmas", serif; font-size: clamp(30px, 7vw, 42px);
+        color: var(--burgundy); text-align: center; margin: 0 0 6px; line-height: 1.15;
+      }
+      .mascots .mascots-sub { text-align: center; color: var(--ink-soft); font-style: italic; margin: 0 0 18px; font-size: 18px; }
+      .mascot-grid { display: grid; grid-template-columns: 1fr; gap: 14px; max-width: 420px; margin: 0 auto; }
+      .mascot-card {
+        background: var(--card); border: 2px solid var(--line); border-radius: 18px;
+        box-shadow: var(--shadow); overflow: hidden; text-align: center; padding-bottom: 20px;
+      }
+      .mascot-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; display: block; background: var(--paper-2); }
+      .mascot-card h3 {
+        font-family: "Mountains of Christmas", serif; font-size: 30px; color: var(--burgundy);
+        margin: 12px 12px 4px; line-height: 1.1;
+      }
+      .mascot-card p { font-size: 17.5px; line-height: 1.55; margin: 0 18px 14px; }
+      .mascot-card .begin-btn { font-size: 18px; padding: 10px 22px; min-height: 48px; }
+
+      /* ---------- Farewell pop-up (appears at the very end) ---------- */
+      .farewell-pop {
+        position: fixed; inset: 0; z-index: 40; display: none;
+        align-items: flex-start; justify-content: center; padding: 16px;
+        background: rgba(26, 15, 7, 0.66); overflow-y: auto;
+      }
+      .farewell-pop.on { display: flex; }
+      .farewell-stack {
+        width: 100%; max-width: 560px; margin: auto; display: flex; flex-direction: column; gap: 18px;
+        animation: farewell-in 0.45s ease;
+      }
+      .farewell-pop .farewell { margin-top: 0; width: 100%; }
+      @keyframes farewell-in { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .farewell-stack { animation: none; } }
+
+      footer.colophon {
+        margin-top: 40px; text-align: center; color: var(--ink-soft); font-size: 15.5px; line-height: 1.6;
+      }
+      footer.colophon a { color: var(--pine); }
+      .status { text-align: center; color: var(--ink-soft); font-style: italic; min-height: 26px; margin-top: 12px; font-size: 17px; }
+
+      .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+      .snow span {
+        position: absolute; top: -4vh; color: var(--ink-soft); opacity: 0.35;
+        animation: fall linear infinite; user-select: none;
+      }
+      @keyframes fall { to { transform: translateY(108vh); } }
+      @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+    <main class="wrap">
+
+      <!-- ================= LIBRARY SHELF ================= -->
+      <div class="shelf-head">
+        <p class="shelf-title"><svg class="wolf-mark" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z"/></svg> Wolf's Christmas Stories</p>
+        <p>Twelve short stories, read aloud by Wolf <svg class="wolf-mark" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z"/></svg>. Pick one to begin.</p>
+      </div>
+      <div class="cont-row">
+        <button class="cont-btn" id="contBtn" aria-pressed="false"><span class="cont-ico" aria-hidden="true">»</span> Continuous play <span class="cont-state" id="contState">Off</span></button>
+      </div>
+      <nav class="shelf" id="shelf" aria-label="Choose a story"></nav>
+
+      <!-- ================= STORY HEAD ================= -->
+      <header class="story-head">
+        <span class="story-chip" id="chip">Story One</span>
+        <h1 class="title" id="storyTitle">A Visit from St. Nicholas</h1>
+        <p class="also-known" id="aka">better known as “’Twas the Night Before Christmas”</p>
+        <p class="byline" id="byline">by <strong>Clement Clarke Moore</strong> · read aloud by <strong>Wolf</strong><svg class="wolf-mark" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z"/></svg></p>
+        <p class="listen-note">Press the play button below and follow along — every word lights up as Wolf <svg class="wolf-mark" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z"/></svg> reads it, with gentle Christmas music playing softly underneath.</p>
+      </header>
+
+      <!-- ================= READER ================= -->
+      <section class="reader" id="reader" aria-label="Read-along">
+        <div class="page-card">
+          <img id="pageImg" src="assets/art1.webp" alt="Colorful chibi Christmas art of a quiet Christmas Eve living room: stockings hung by the fireplace, a Christmas tree, a sleeping cat and a tiny mouse" />
+          <div class="verse" id="verse"></div>
+        </div>
+
+        <div class="end-card" id="endCard">
+          <p class="end-title">The End</p>
+          <p class="end-line" id="endLine">“Happy Christmas to all, and to all a good-night.”</p>
+          <button class="begin-btn" id="againBtn"><span class="tri" aria-hidden="true"></span> Listen again</button>
+        </div>
+
+        <div class="page-meta">
+          <span class="pnum" id="pageNum">Page 1 of 10</span>
+          <span id="pageHint">Words light up as Wolf <svg class="wolf-mark" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z"/></svg> reads</span>
+        </div>
+
+        <div class="seek-row">
+          <span class="t" id="tCur">0:00</span>
+          <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Story position" />
+          <span class="t" id="tDur">0:00</span>
+        </div>
+
+        <div class="controls">
+          <button class="ctl" id="prevBtn" aria-label="Previous page">‹ Back</button>
+          <button class="play-btn" id="playBtn" aria-label="Play or pause">
+            <span class="tri" aria-hidden="true"></span>
+            <span class="pause-bars" aria-hidden="true"><i></i><i></i></span>
+          </button>
+          <button class="ctl" id="nextBtn" aria-label="Next page">Next ›</button>
+        </div>
+        <p class="status" id="status"></p>
+        <div class="dots" id="dots" aria-label="Choose a page"></div>
+      </section>
+
+      <!-- ================= MEET THE MASCOTS ================= -->
+      <section class="mascots" aria-label="Meet Wolf">
+        <h2 class="mascots-title">Meet Wolf</h2>
+        <p class="mascots-sub">Your storyteller, in his own finery — just as he always appears.</p>
+        <div class="mascot-grid">
+          <article class="mascot-card">
+            <img src="assets/wolf-mascot-art.webp" alt="Colorful chibi watercolor Christmas art of Wolf, the Ink and Remedy storyteller — a Black man with a short beard wearing his mascot attire: an ornate black-and-gold filigree wolf mask with tall wolf ears, his eyes and smile visible, a burgundy collar and a black coat embroidered with gold — waving from a green armchair by a glowing fireplace, an open storybook on his lap, with a Christmas tree hung with gold ornaments and stockings on the mantel behind him" />
+            <h3>Wolf</h3>
+            <p>Wolf reads all twelve Christmas stories. This is Wolf in his Christmas finery — a storyteller in his black-and-gold wolf mask and embroidered coat, settled by the fire with his book.</p>
+            <button class="begin-btn" id="wolfMsgBtn"><span class="tri" aria-hidden="true"></span> Hear Wolf's message</button>
+          </article>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <p>All twelve stories are public-domain classics. “A Visit from St. Nicholas” by Clement Clarke Moore (1823), poem text following the 1912 edition held by <a href="http://www.gutenberg.org/cache/epub/17135/pg17135.txt">Project Gutenberg</a> · “Yes, Virginia” — Virginia O'Hanlon's letter and Francis Pharcellus Church's reply, The Sun, 1897 · “The Elves and the Shoemaker” — the Brothers Grimm · “The Little Match Girl”, “The Fir Tree” and “The Snow Queen” — Hans Christian Andersen · “The Gift of the Magi” — O. Henry, 1905. · “A Christmas Carol” — Charles Dickens, 1843 · “The Velveteen Rabbit” — Margery Williams, 1922 · “The Tailor of Gloucester” — Beatrix Potter, 1903 · “The Selfish Giant” — Oscar Wilde, 1888 · “Babouschka” — a traditional Russian folk tale. Each story is retold for young listeners the way children's picture books retell them — about ten pages each, so every tale has room to breathe.</p>
+      </footer>
+      <p style="margin-top:18px"><button class="ctl" id="farewellOpenBtn">A Christmas message from Ink &amp; Remedy</button></p>
+    </main>
+
+    <!-- ================= FAREWELL ART CARD — POPS UP AT THE VERY END ================= -->
+    <div class="farewell-pop" id="farewellPop" role="dialog" aria-modal="true" aria-label="A Christmas message from Ink and Remedy">
+      <div class="farewell-stack">
+      <section class="farewell" id="farewell">
+        <p class="farewell-star" aria-hidden="true">★</p>
+        <img class="farewell-art" src="assets/wolf-mascot-art.webp" alt="Colorful chibi watercolor Christmas art of Wolf, the Ink and Remedy storyteller — a Black man with a short beard wearing his mascot attire: an ornate black-and-gold filigree wolf mask with tall wolf ears, his eyes and smile visible, a burgundy collar and a black coat embroidered with gold — waving from a green armchair by a glowing fireplace, an open storybook on his lap, with a Christmas tree hung with gold ornaments and stockings on the mantel behind him" />
+        <h2 class="farewell-title">A Christmas Message from Ink &amp; Remedy</h2>
+        <p>From all of us at <strong>Ink &amp; Remedy</strong>, thank you for listening, and for sharing these stories with the little ones you love. We hope Wolf's tales warmed your hearts the way they have warmed ours.</p>
+        <p>May your home be full of laughter this Christmas, may your table be full of kindness, and may every child who heard these stories fall asleep feeling safe, and loved, and full of wonder.</p>
+        <p>From our family to yours, we wish you a <strong>merry Christmas</strong>, and <strong>happy holidays</strong>, however you celebrate. Thank you for being part of our story.</p>
+        <p class="farewell-sign">With love, always — <span>Ink &amp; Remedy</span></p>
+        <button class="begin-btn" id="farewellBtn"><span class="tri" aria-hidden="true"></span> <span id="farewellBtnLabel">Hear our message</span></button>
+        <p class="farewell-close-row"><button class="ctl" id="farewellCloseBtn">Close</button></p>
+      </section>
+      </div>
+    </div>
+
+    <audio id="narrator" preload="auto"></audio>
+    <audio id="music" loop preload="auto"></audio>
+    <audio id="sfx" preload="auto"></audio>
+    <audio id="farewellAudio" src="assets/final-message.mp3" preload="auto"></audio>
+
+    <script>
+      var STORIES = [
+        {
+          chip: "Story One",
+          title: "A Visit from St. Nicholas",
+          aka: "better known as “’Twas the Night Before Christmas”",
+          byline: "by <strong>Clement Clarke Moore</strong> · read aloud by <strong>Wolf</strong><svg class=\"wolf-mark\" viewBox=\"0 0 64 44\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z\"/></svg>",
+          author: "Clement Clarke Moore",
+          intro: "assets/intro.mp3",
+          music: "assets/music-stnick.mp3",
+          endLine: "“Happy Christmas to all, and to all a good-night.”",
+          pages: [
+            { img: "assets/art1.webp", audio: "assets/page1.mp3",
+              alt: "Colorful chibi Christmas art of a quiet Christmas Eve living room: stockings hung by the fireplace, a Christmas tree, a sleeping cat and a tiny mouse",
+              lines: [
+                "’Twas the night before Christmas, when all through the house",
+                "Not a creature was stirring, not even a mouse;",
+                "The stockings were hung by the chimney with care",
+                "In hopes that St. Nicholas soon would be there;"
+              ] },
+            { img: "assets/art2.webp", audio: "assets/page2.mp3",
+              alt: "Colorful chibi Christmas art of a Black mother in a green kerchief watching over her two sleeping children in a cozy bed — a little girl with hair puffs and cream bows and a little boy with short curly hair — while sugar-plums dance in dream bubbles above their heads",
+              lines: [
+                "The children were nestled all snug in their beds,",
+                "While visions of sugar-plums danced in their heads;",
+                "And mamma in her kerchief, and I in my cap,",
+                "Had just settled our brains for a long winter’s nap,"
+              ] },
+            { img: "assets/art3.webp", audio: "assets/page3.mp3",
+              alt: "Colorful chibi Christmas art of a little Black boy with short curly hair in a burgundy nightcap and cream pine-tree pajamas leaping from his bed to an open window to look out at the moonlit snow",
+              lines: [
+                "When out on the lawn there arose such a clatter,",
+                "I sprang from the bed to see what was the matter.",
+                "Away to the window I flew like a flash,",
+                "Tore open the shutters and threw up the sash.",
+                "The moon on the breast of the new-fallen snow",
+                "Gave the lustre of mid-day to objects below,"
+              ] },
+            { img: "assets/art4.webp", audio: "assets/page4.mp3", sfx: "assets/sfx-bells.mp3",
+              alt: "Colorful chibi Christmas art of St. Nicholas — the same jolly Black Santa with warm deep-brown skin and a snow-white beard — driving his miniature sleigh and eight tiny reindeer across the night sky in front of the full moon",
+              lines: [
+                "When, what to my wondering eyes should appear,",
+                "But a miniature sleigh, and eight tiny reindeer,",
+                "With a little old driver, so lively and quick,",
+                "I knew in a moment it must be St. Nick.",
+                "More rapid than eagles his coursers they came,",
+                "And he whistled, and shouted, and called them by name:"
+              ] },
+            { img: "assets/art5.webp", audio: "assets/page5.mp3", sfx: "assets/sfx-bells.mp3",
+              alt: "Colorful chibi Christmas art in side view of exactly eight cheerful reindeer galloping in two neat lines through the night sky, pulling the sleigh, while St. Nicholas — the same jolly Black Santa with warm deep-brown skin and a snow-white beard — sits inside his burgundy-red sleigh behind them holding the reins and calls out their names, with a snowy village below",
+              lines: [
+                "“Now, Dasher! now, Dancer! now, Prancer and Vixen!",
+                "On, Comet! on, Cupid! on, Donder and Blitzen!",
+                "To the top of the porch! to the top of the wall!",
+                "Now dash away! dash away! dash away all!”"
+              ] },
+            { img: "assets/art6.webp", audio: "assets/stnick6a.mp3",
+              alt: "Colorful chibi Christmas art of the toy-filled sleigh parked on a snowy rooftop with the little reindeer standing beside it, as St. Nicholas — the same jolly Black Santa with warm deep-brown skin and a snow-white beard — stands upright in side profile and walks toward the brick chimney carrying his sack of toys, leaving boot footprints in the snow behind him, with no fire, flames or smoke on the chimney — just a clean dark opening with snow around its rim",
+              lines: [
+                "As dry leaves that before the wild hurricane fly,",
+                "When they meet with an obstacle, mount to the sky;",
+                "So up to the house-top the coursers they flew,",
+                "With the sleigh full of Toys, and St. Nicholas too."
+              ] },
+            { img: "assets/stnick-chimney.webp", audio: "assets/stnick6b.mp3",
+              alt: "Colorful chibi Christmas art inside a cozy living room as St. Nicholas — the same jolly Black Santa with warm deep-brown skin and a snow-white beard — comes down the chimney with a bound, tumbling out over the mantel with his sack of toys while the little Black boy in a burgundy nightcap and cream pine-tree pajamas peeks wide-eyed from behind an armchair, stockings hung by the fireplace and a glowing Christmas tree beside him",
+              lines: [
+                "And then, in a twinkling, I heard on the roof",
+                "The prancing and pawing of each little hoof.",
+                "As I drew in my head, and was turning around,",
+                "Down the chimney St. Nicholas came with a bound."
+              ] },
+            { img: "assets/art7.webp", audio: "assets/page7.mp3",
+              alt: "Colorful chibi Christmas art of St. Nicholas by the fireplace, a jolly Black Santa with warm deep-brown skin and a snow-white beard, dressed in fur-trimmed red with a sack of toys on his back, twinkling eyes and rosy cheeks",
+              lines: [
+                "He was dressed all in fur, from his head to his foot,",
+                "And his clothes were all tarnished with ashes and soot;",
+                "A bundle of Toys he had flung on his back,",
+                "And he looked like a peddler just opening his pack.",
+                "His eyes—how they twinkled! his dimples how merry!",
+                "His cheeks were like roses, his nose like a cherry!",
+                "His droll little mouth was drawn up like a bow,",
+                "And the beard of his chin was as white as the snow;"
+              ] },
+            { img: "assets/art8.webp", audio: "assets/page8.mp3",
+              alt: "Colorful chibi Christmas art of chubby, plump St. Nicholas with warm deep-brown skin and a snow-white beard, laughing with his hands on his round belly and giving a wink",
+              lines: [
+                "The stump of a pipe he held tight in his teeth,",
+                "And the smoke it encircled his head like a wreath;",
+                "He had a broad face and a little round belly,",
+                "That shook when he laughed, like a bowlful of jelly.",
+                "He was chubby and plump, a right jolly old elf,",
+                "And I laughed when I saw him, in spite of myself;",
+                "A wink of his eye and a twist of his head,",
+                "Soon gave me to know I had nothing to dread;"
+              ] },
+            { img: "assets/art9.webp", audio: "assets/page9.mp3",
+              alt: "Colorful chibi Christmas art of St. Nicholas — the same jolly Black Santa with warm deep-brown skin and a snow-white beard — waving goodbye as his sleigh and reindeer fly away over snowy rooftops under a crescent moon",
+              lines: [
+                "He spoke not a word, but went straight to his work,",
+                "And filled all the stockings; then turned with a jerk,",
+                "And laying his finger aside of his nose,",
+                "And giving a nod, up the chimney he rose;",
+                "He sprang to his sleigh, to his team gave a whistle,",
+                "And away they all flew like the down of a thistle.",
+                "But I heard him exclaim, ere he drove out of sight,",
+                "“Happy Christmas to all, and to all a good-night.”"
+              ] }
+          ]
+        },
+        {
+          chip: "Story Two",
+          title: "Yes, Virginia",
+          aka: "the famous 1897 newspaper reply — “Yes, Virginia, there is a Santa Claus”",
+          byline: "Virginia O'Hanlon's letter · reply by <strong>Francis Pharcellus Church</strong> · read aloud by <strong>Wolf</strong><svg class=\"wolf-mark\" viewBox=\"0 0 64 44\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z\"/></svg>",
+          author: "Francis Pharcellus Church, 1897",
+          intro: "assets/virginia-intro.mp3",
+          thumb: "assets/thumb-virginia.webp",
+          music: "assets/music-virginia.mp3",
+          endLine: "“Yes, Virginia, there is a Santa Claus.”",
+          pages: [
+            { img: "assets/virginia1.webp", audio: "assets/virginia1.mp3", sfx: "assets/sfx-paper.mp3",
+              alt: "Colorful chibi Christmas art of a little Latina girl with warm light-brown skin and a long dark braid writing a letter with a quill by candlelight, beside a glowing Christmas tree and a snowy window",
+              lines: [
+                "Dear Editor, I am eight years old.",
+                "Some of my little friends say there is no Santa Claus.",
+                "Papa says, if you see it in The Sun, it's so.",
+                "Please tell me the truth. Is there a Santa Claus?",
+                "Virginia O'Hanlon."
+              ] },
+            { img: "assets/virginia-papa.webp", audio: "assets/virginia-new2.mp3",
+              alt: "Colorful chibi Christmas art of the same little Latina girl with warm light-brown skin and a long dark braid with a green bow, looking troubled and holding her letter, while her kind papa kneels beside her smiling and points to the newspaper on the table, with a glowing Christmas tree and snowy window behind them",
+              lines: [
+                "Virginia was a thoughtful little girl, and the question troubled her heart.",
+                "Her friends laughed and shook their heads, so sure there was no Santa Claus.",
+                "But her papa smiled and pointed to the newspaper on the table.",
+                "If you see it in The Sun, it is so, he told her.",
+                "So Virginia took up her pen, and asked the editor himself."
+              ] },
+            { img: "assets/virginia2.webp", audio: "assets/virginia2.mp3",
+              alt: "Colorful chibi Christmas art of a kind Black newspaper editor with spectacles and grey-flecked hair writing a reply at his desk by lamplight, with a Christmas wreath and snow outside the window",
+              lines: [
+                "Virginia, your little friends are wrong.",
+                "They do not believe except what they see.",
+                "They think that nothing can be which is not understood by their little minds.",
+                "All minds, Virginia, whether they be men's or children's, are little."
+              ] },
+            { img: "assets/virginia-universe.webp", audio: "assets/virginia-new4.mp3",
+              alt: "Colorful chibi Christmas art of the same kind Black newspaper editor with spectacles and grey-flecked hair writing thoughtfully at his desk by lamplight, while through the window behind him stretches a vast starry sky with swirling galaxies and a tiny glowing earth far below",
+              lines: [
+                "The editor wrote on, in his kind and careful way.",
+                "In this great wide world, he said, grown-ups do not know everything.",
+                "Our minds are small, like tiny ants beside the great universe.",
+                "No mind is big enough to hold all the truth and knowledge there is."
+              ] },
+            { img: "assets/virginia3.webp", audio: "assets/virginia3.mp3",
+              alt: "Colorful chibi Christmas art of the same jolly Black Santa with warm deep-brown skin and a snow-white beard, waving from his sleigh pulled by eight tiny reindeer over snowy rooftops under a full moon",
+              lines: [
+                "Yes, Virginia, there is a Santa Claus.",
+                "He exists as certainly as love and generosity and devotion exist.",
+                "And you know that they abound, and give to your life its highest beauty and joy.",
+                "How dreary would be the world if there were no Santa Claus!",
+                "It would be as dreary as if there were no Virginias."
+              ] },
+            { img: "assets/virginia4.webp", audio: "assets/virginia-new6.mp3",
+              alt: "Colorful chibi Christmas art of a joyful group of children of many different backgrounds around a glowing Christmas tree with tiny fairies and golden sparkles dancing in the air",
+              lines: [
+                "If there were no Santa Claus, there would be no Virginias.",
+                "There would be no childlike faith, no poetry, no make-believe to fill our days.",
+                "We would hear no music, and see no picture, that wonder could give us.",
+                "The light that children fill the world with would be put out."
+              ] },
+            { img: "assets/virginia-fairies.webp", audio: "assets/virginia-new7.mp3",
+              alt: "Colorful chibi Christmas art of the same little Latina girl with warm light-brown skin and a long dark braid with a green bow, in her cream lace dress, gazing in wonder from an open window at tiny glowing fairies dancing on the snowy lawn below under a crescent moon",
+              lines: [
+                "Did you ever see fairies dancing on the lawn?",
+                "Of course not, Virginia — but that is no proof they are not there.",
+                "Nobody can see all the wonders that are unseen in this world.",
+                "There is a veil covering the unseen world, and only faith and love can push it aside."
+              ] },
+            { img: "assets/virginia-watchers.webp", audio: "assets/virginia-new8.mp3",
+              alt: "Colorful chibi Christmas art of grown-up watchers with lanterns standing in a snowy street on Christmas Eve, peering up at the chimneys to catch Santa Claus, while high above and unseen by all of them Santa's tiny sleigh and reindeer cross the full moon as a small silhouette",
+              lines: [
+                "You might get your papa to hire men to watch all the chimneys on Christmas Eve, to catch Santa Claus.",
+                "But even if they did not see Santa Claus coming down, what would that prove?",
+                "Nobody sees Santa Claus, but that is no sign that there is no Santa Claus."
+              ] },
+            { img: "assets/virginia-hearts.webp", audio: "assets/virginia-new9.mp3",
+              alt: "Colorful chibi Christmas art of the same little Latina girl with warm light-brown skin and a long dark braid with a green bow, standing in a snowy town square with her eyes closed and her hands over her heart, smiling softly as golden heart-shaped glows and sparkles of kindness float around kind neighbors helping one another",
+              lines: [
+                "The most real things in the world are those that neither children nor men can see.",
+                "Did you ever hold love in your hands, or watch kindness walk down the street?",
+                "Some things are real because our hearts know they are true."
+              ] },
+            { img: "assets/virginia-forever.webp", audio: "assets/virginia-new10.mp3",
+              alt: "Colorful chibi Christmas art of happy children of many different backgrounds in pajamas opening presents around a glowing Christmas tree on Christmas morning, while through the frosty window Santa — the same jolly Black Santa with warm deep-brown skin and a snow-white beard — waves goodbye from his sleigh flying into a golden sunrise sky",
+              lines: [
+                "No Santa Claus! Thank God, he lives, and he lives forever.",
+                "A thousand years from now, he will continue to make glad the heart of childhood."
+              ] }
+          ]
+        },
+        {
+          chip: "Story Three",
+          title: "The Elves and the Shoemaker",
+          aka: "a fairy tale from the Brothers Grimm",
+          byline: "by the <strong>Brothers Grimm</strong> · read aloud by <strong>Wolf</strong><svg class=\"wolf-mark\" viewBox=\"0 0 64 44\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z\"/></svg>",
+          author: "The Brothers Grimm",
+          intro: "assets/elves-intro.mp3",
+          music: "assets/music-elves.mp3",
+          endLine: "“And the shoemaker was prosperous all his life.”",
+          pages: [
+            { img: "assets/elves1.webp", audio: "assets/elves1.mp3",
+              alt: "Colorful chibi Christmas art of a kind elderly East Asian shoemaker with grey hair tied back and a wispy grey beard cutting leather at his workbench by candlelight in a cozy workshop",
+              lines: [
+                "There was once a shoemaker who, through no fault of his own, had become very poor.",
+                "At last he had only enough leather left to make one pair of shoes.",
+                "In the evening he cut out the leather, meaning to make the shoes in the morning.",
+                "Then he said his prayers and went quietly to bed."
+              ] },
+            { img: "assets/elves-wife.webp", audio: "assets/elves-new2.mp3",
+              alt: "Colorful chibi Christmas art of the kind elderly East Asian shoemaker with grey hair tied back and a wispy grey beard standing with his wife in their small, nearly empty shoe shop, holding hands and smiling bravely though the shelves are almost bare, with one small piece of leather left on the counter and a candle glowing warmly",
+              lines: [
+                "The shoemaker was an honest, hard-working man, and his wife was kind and good.",
+                "They had been happy once, with a warm shop and plenty of work.",
+                "But hard times had come, little by little, until almost nothing was left.",
+                "Still, the shoemaker did not complain. He trusted that morning would bring its own help."
+              ] },
+            { img: "assets/elves2.webp", audio: "assets/elves2.mp3",
+              alt: "Colorful chibi Christmas art of the amazed elderly East Asian shoemaker finding a perfect finished pair of shoes on his table in the morning light",
+              lines: [
+                "In the morning, the shoemaker found the pair of shoes standing finished on his table.",
+                "He was amazed, and did not know what to say.",
+                "The shoes were so neatly made that not one stitch was wrong.",
+                "That very day a customer bought them, and paid more than the usual price.",
+                "So the shoemaker bought leather for two pairs of shoes."
+              ] },
+            { img: "assets/elves-customers.webp", audio: "assets/elves-new4.mp3",
+              alt: "Colorful chibi Christmas art of a busy, bright morning in the shoemaker's shop: four perfect pairs of finished shoes stand in a neat row on the workbench while a happy line of customers of many different backgrounds waits at the counter holding coins, and the delighted elderly East Asian shoemaker holds up a pair of shoes for them to admire",
+              lines: [
+                "The next night, the shoemaker cut out two pairs of shoes, and laid them ready.",
+                "In the morning, both pairs stood finished, every stitch in its place.",
+                "Soon there were four pairs, then more, and customers came from all over town.",
+                "The kind shoemaker was no longer poor, and his little shop was busy and bright."
+              ] },
+            { img: "assets/elves-hiding.webp", audio: "assets/elves-new5.mp3",
+              alt: "Colorful chibi Christmas art of the elderly East Asian shoemaker and his wife crouching together behind a wooden screen beside the workbench on a snowy evening, peeking out with excited smiles and a tiny shielded candle, while two pairs of cut-out leather shoes lie ready and waiting on the empty workbench",
+              lines: [
+                "One snowy evening, the shoemaker said to his wife, I wish we knew who helps us.",
+                "Every night someone works while we sleep, and we have never said thank you.",
+                "His wife smiled. Then let us stay awake tonight, she said, and watch.",
+                "So they lit a small candle, and hid where they could see the workbench."
+              ] },
+            { img: "assets/elves-midnight.webp", audio: "assets/elves-new6.mp3",
+              alt: "Colorful chibi Christmas art of two tiny cheerful elves, one with deep brown skin and one with warm tan skin, stitching and hammering a pair of burgundy leather shoes at the workbench by lantern light at midnight, with a crescent moon in the snowy workshop window",
+              lines: [
+                "At midnight, the door opened softly, and in came two pretty little elves.",
+                "They had no clothes at all, not even tiny shoes on their feet.",
+                "They sat down at the workbench, and took up the leather in their little fingers."
+              ] },
+            { img: "assets/elves-dawn.webp", audio: "assets/elves-new7.mp3", sfx: "assets/sfx-taps.mp3",
+              alt: "Colorful chibi Christmas art of the two tiny cheerful elves, one with deep brown skin and one with warm tan skin, dashing joyfully toward the open workshop door just before sunrise and waving goodbye, leaving a perfect neat row of finished burgundy shoes gleaming on the workbench in the first golden light of dawn",
+              lines: [
+                "How they stitched, and tapped, and hammered!",
+                "Their fingers flew so fast that the shoemaker could not take his amazed eyes off them.",
+                "They did not stop until every shoe was finished and standing in a neat row.",
+                "Then, before the sun could peek in, the little elves ran swiftly away."
+              ] },
+            { img: "assets/elves4.webp", audio: "assets/elves-new8.mp3",
+              alt: "Colorful chibi Christmas art of two tiny elves, one with deep brown skin and one with warm tan skin, in tiny new clothes singing and dancing on the workbench while the elderly East Asian shoemaker and his wife clap beside a small Christmas tree",
+              lines: [
+                "The shoemaker's wife said, the little men have made us rich, and we must thank them.",
+                "They have no clothes, and they must be cold. I will sew them something warm.",
+                "So she made two tiny shirts, two coats, two waistcoats, and two little pairs of trousers.",
+                "And the shoemaker made two tiny pairs of shoes, the smallest he had ever made."
+              ] },
+            { img: "assets/elves-clothes.webp", audio: "assets/elves-new9.mp3",
+              alt: "Colorful chibi Christmas art of the workbench on Christmas Eve with two sets of tiny new clothes — little shirts, coats, waistcoats, trousers and the tiniest shoes — laid out instead of leather, as the two tiny elves, one with deep brown skin and one with warm tan skin, arrive and reach toward the clothes with wide amazed eyes beside a small glowing Christmas tree",
+              lines: [
+                "On Christmas Eve, they laid the little clothes on the table instead of the leather.",
+                "Then they hid, and waited, with their hearts beating fast.",
+                "The elves came in, saw the tiny clothes, and put them on at once.",
+                "They sang and danced with joy, and skipped out of the door."
+              ] },
+            { img: "assets/elves-prosperous.webp", audio: "assets/elves-new10.mp3",
+              alt: "Colorful chibi Christmas art of a warm, prosperous morning in the shoemaker's shop: the elderly East Asian shoemaker works gladly at his bench stitching a fine shoe while his wife hangs a garland, the shelves are full of beautiful finished shoes, sunlight pours through the window, and a tiny framed pair of elf shoes sits honored on the shelf as a keepsake",
+              lines: [
+                "The little elves were never seen again.",
+                "But the shoemaker kept their kindness in his heart, and worked gladly every day.",
+                "And the shoemaker was prosperous all his life."
+              ] }
+          ]
+        },
+        {
+          chip: "Story Four",
+          title: "The Little Match Girl",
+          aka: "a gentle, tender tale for quiet listening",
+          byline: "by <strong>Hans Christian Andersen</strong> · read aloud by <strong>Wolf</strong><svg class=\"wolf-mark\" viewBox=\"0 0 64 44\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z\"/></svg>",
+          author: "Hans Christian Andersen",
+          intro: "assets/match-intro.mp3",
+          music: "assets/music-match.mp3",
+          endLine: "“There was neither cold, nor hunger, nor fear.”",
+          pages: [
+            { img: "assets/match1.webp", audio: "assets/match1.mp3", sfx: "assets/sfx-wind.mp3",
+              alt: "Colorful chibi Christmas art of a little girl with warm brown skin and long straight black hair walking barefoot through a snowy town street on New Year's Eve, carrying matches, with warm glowing windows",
+              lines: [
+                "It was terribly cold, and it snowed, on the last evening of the year.",
+                "In the cold and the darkness, a poor little girl walked through the streets, bareheaded and barefoot.",
+                "She carried a bundle of matches, but no one had bought any all day long.",
+                "No one had given her a single penny."
+              ] },
+            { img: "assets/match-slippers.webp", audio: "assets/match-new2.mp3",
+              alt: "Colorful chibi Christmas art of the little match girl with warm brown skin and long straight black hair hurrying across a snowy street as carriages roll past, one of her much-too-big slippers slipped off in the snow behind her while a laughing boy runs off in the distance holding the other slipper",
+              lines: [
+                "She had worn slippers when she left home, her mother's old slippers, much too big for her.",
+                "But she had lost them in the street, hurrying across as the carriages rolled by.",
+                "One was gone, and a boy had run off with the other, laughing.",
+                "So her little feet were red and blue with cold in the snow."
+              ] },
+            { img: "assets/match2.webp", audio: "assets/match2.mp3", sfx: "assets/sfx-match.mp3",
+              alt: "Colorful chibi Christmas art of the little match girl with warm brown skin and long black hair lighting a match in the snow and seeing a vision of a great warm iron stove with brass knobs",
+              lines: [
+                "The little girl sat down in a corner between two houses, cold and hungry.",
+                "She drew one match from the bundle and struck it against the wall.",
+                "What a wonderful light it made!",
+                "It seemed to her as if she sat before a great warm iron stove, with bright brass knobs.",
+                "But when she stretched out her feet to warm them, the flame went out, and the stove vanished."
+              ] },
+            { img: "assets/match-second.webp", audio: "assets/match-new4.mp3", sfx: "assets/sfx-match.mp3",
+              alt: "Colorful chibi Christmas art of the little match girl with warm brown skin and long black hair sitting in the snow as the stove she imagined vanishes into the cold, striking a second match against the wall so its bright flame lights the wall beside her like a glowing curtain, the first burnt match lying in the snow",
+              lines: [
+                "The stove was gone, and only the cold snow was around her.",
+                "Her little hands were almost frozen stiff.",
+                "But oh, how warm and bright that one match had been!",
+                "She rubbed another match against the wall, and the light shone wide around her."
+              ] },
+            { img: "assets/match-goose.webp", audio: "assets/match-new5.mp3",
+              alt: "Colorful chibi Christmas art of the little match girl with warm brown skin and long black hair gazing in amazement at her match-lit vision of a cozy dining room, where a steaming roasted goose stuffed with apples and prunes waddles down off its dish on a white-clothed table toward her",
+              lines: [
+                "In the light, the wall became bright and clear, like a curtain she could see through.",
+                "She saw a room with a table spread in a shining white cloth.",
+                "On it stood a roasted goose, stuffed with apples and prunes, steaming and smelling sweet.",
+                "And the goose jumped down from the dish and waddled toward her!"
+              ] },
+            { img: "assets/match3.webp", audio: "assets/match-new6.mp3", sfx: "assets/sfx-match.mp3",
+              alt: "Colorful chibi Christmas art of the little match girl with warm brown skin and long black hair gazing at a magnificent Christmas tree covered with thousands of candles under a falling star",
+              lines: [
+                "Then the match went out, and there was nothing but the thick, cold wall.",
+                "She struck a third match, and now she was sitting under the most magnificent Christmas tree.",
+                "It was larger and lovelier than any tree she had ever seen through a window.",
+                "Thousands of candles burned upon its green branches."
+              ] },
+            { img: "assets/match-star.webp", audio: "assets/match-new7.mp3",
+              alt: "Colorful chibi Christmas art of the little match girl with warm brown skin and long black hair looking up in wonder as the candles of a magnificent Christmas tree rise higher and higher and become bright stars in the night sky, and one shining star falls, drawing a long line of fire above the snowy rooftops",
+              lines: [
+                "The candles rose higher and higher, until they became the bright stars in the sky.",
+                "Then one star fell, drawing a long line of fire.",
+                "Someone is dying, thought the little girl.",
+                "For her dear grandmother, the only one who had loved her, used to say: when a star falls, a soul goes up to God."
+              ] },
+            { img: "assets/match4.webp", audio: "assets/match-new8.mp3", sfx: "assets/sfx-match.mp3",
+              alt: "Colorful chibi Christmas art of a kind grandmother with warm brown skin and silver-streaked black hair in a glowing golden gown holding the little match girl in her arms as they rise toward the stars above a snowy town",
+              lines: [
+                "She struck one more match against the wall, and the light shone all around.",
+                "And there, in the brightness, stood her old grandmother, clear and shining, gentle and loving.",
+                "Grandmother! cried the little girl. Oh, take me with you!"
+              ] },
+            { img: "assets/match-rising.webp", audio: "assets/match-new9.mp3", sfx: "assets/sfx-match.mp3",
+              alt: "Colorful chibi Christmas art of the little match girl with warm brown skin and long black hair striking match after match in a bright bundle in the snowy street corner, the flames glowing brighter than daylight, as her kind grandmother with silver-streaked black hair in a glowing golden gown bends down and lifts her into her strong arms",
+              lines: [
+                "She struck match after match, quickly, one after another, to keep her grandmother near.",
+                "The matches burned with such brightness that it was lighter than daylight.",
+                "And her grandmother took the little girl in her strong arms.",
+                "They flew upward in brightness and joy, higher and higher, above the cold earth."
+              ] },
+            { img: "assets/match-dawn.webp", audio: "assets/match-new10.mp3",
+              alt: "Colorful chibi Christmas art of a peaceful New Year dawn over the snowy town, as the kind grandmother in her glowing golden gown and the little match girl rise hand in hand, smiling, toward the bright morning stars, leaving the cold earth far below on a trail of soft sparkles",
+              lines: [
+                "In the dawn of the new year, the little girl sat smiling in the corner, with the burnt-out matches beside her.",
+                "No one knew what beautiful things she had seen.",
+                "No one knew the splendor she had entered in with her grandmother.",
+                "There was neither cold, nor hunger, nor fear, for they were with God."
+              ] }
+          ]
+        },
+        {
+          chip: "Story Five",
+          title: "The Gift of the Magi",
+          aka: "a Christmas story about giving what you love most",
+          byline: "by <strong>O. Henry</strong> · read aloud by <strong>Wolf</strong><svg class=\"wolf-mark\" viewBox=\"0 0 64 44\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z\"/></svg>",
+          author: "O. Henry",
+          intro: "assets/magi-intro.mp3",
+          music: "assets/music-magi.mp3",
+          endLine: "“Of all who give gifts, these two were the wisest.”",
+          pages: [
+            { img: "assets/magi1.webp", audio: "assets/magi1.mp3",
+              alt: "Colorful chibi Christmas art of young Della, a South Asian woman with very long curly black hair, counting a small pile of coins at a kitchen table in a tiny cozy flat",
+              lines: [
+                "One dollar and eighty-seven cents. That was all Della had, on the day before Christmas.",
+                "She had saved every penny she could, but it was not enough to buy a worthy gift for Jim.",
+                "Jim was her husband, and she loved him dearly.",
+                "In their little flat were two treasures they were proud of: Jim's gold watch, and Della's long, beautiful hair."
+              ] },
+            { img: "assets/magi-couch.webp", audio: "assets/magi-new2.mp3",
+              alt: "Colorful chibi Christmas art of young Della, a South Asian woman with very long curly black hair, flung down on a small worn couch in the tiny cozy flat crying with disappointment, one arm over her face, while the small pile of coins she counted sits on the little table beside her",
+              lines: [
+                "Della counted the money three times. One dollar and eighty-seven cents, every time.",
+                "Tomorrow was Christmas Day, and this was all she had to buy Jim a present.",
+                "She had pinched and saved for months, a penny here and a penny there.",
+                "Now she flung herself down on the little couch, and cried."
+              ] },
+            { img: "assets/magi-treasures.webp", audio: "assets/magi-new3.mp3",
+              alt: "Colorful chibi Christmas art of the couple's two treasures in their tiny cozy flat: Jim, a young South Asian man with warm brown skin, proudly holding up his gleaming gold pocket watch, while Della stands beside him with her magnificent long curly black hair rippling around her like a waterfall, both smiling proudly",
+              lines: [
+                "Their flat was tiny and plain, and money was always short.",
+                "But Della and Jim were rich in one way: each had a treasure to be proud of.",
+                "Jim had a gold watch that had been his father's, and his grandfather's before him.",
+                "And Della had her long, shining hair, that fell past her knees like a waterfall."
+              ] },
+            { img: "assets/magi-hairshop.webp", audio: "assets/magi-new4.mp3",
+              alt: "Colorful chibi Christmas art of young Della, a South Asian woman with very long curly black hair falling like a waterfall past her waist, bravely holding out her magnificent hair in a cozy hair goods shop while a kind shopkeeper lady measures it with wide amazed eyes, gold coins waiting on the counter",
+              lines: [
+                "Suddenly Della stood before the mirror, and her eyes were shining.",
+                "She let down her hair, and it rippled and gleamed all around her.",
+                "Then she put on her old coat and hurried out, down the street to a shop that bought hair.",
+                "Will you buy my hair? she asked. Take it off, said the lady. Twenty dollars."
+              ] },
+            { img: "assets/magi2.webp", audio: "assets/magi-new5.mp3",
+              alt: "Colorful chibi Christmas art of Della, a South Asian woman with new short curly black hair, delighted, holding a shining silver watch chain in a festive shop with glowing windows",
+              lines: [
+                "With twenty dollars in her hand, Della searched the shops for Jim's present.",
+                "She looked in shop after shop, for it had to be just right for Jim's watch.",
+                "At last she found it: a simple platinum chain, plain and fine, worthy of the watch.",
+                "She paid twenty-one dollars for it, and hurried home with eighty-seven cents."
+              ] },
+            { img: "assets/magi-waiting.webp", audio: "assets/magi-new6.mp3",
+              alt: "Colorful chibi Christmas art of Della, a South Asian woman with new short curly black hair in tiny close curls, sitting nervously at home in the tiny cozy flat holding the shining platinum watch chain in her open hand and glancing at the clock, coffee steaming on the little stove and snow falling past the window on Christmas Eve",
+              lines: [
+                "At home, Della curled her short hair into tiny, close-lying curls.",
+                "She looked in the mirror and whispered, I hope Jim thinks I am still pretty.",
+                "Then she put on the coffee, and sat with the chain in her hand, waiting.",
+                "Outside, the snow fell softly, and the street lamps glowed for Christmas Eve."
+              ] },
+            { img: "assets/magi3.webp", audio: "assets/magi3.mp3",
+              alt: "Colorful chibi Christmas art of young Jim, a South Asian man with warm brown skin, short curly black hair and a clean-shaven face, standing stunned in the doorway holding a package, facing Della with her short curly hair in their cozy flat",
+              lines: [
+                "At home, Della curled her short hair and waited, nervous, for Jim to come in.",
+                "When Jim saw her, he stopped, with a strange look she could not understand.",
+                "Jim, dear, she cried, don't look at me that way. My hair will grow back.",
+                "I sold it to buy you a present.",
+                "Jim drew a package from his coat pocket and threw it upon the table."
+              ] },
+            { img: "assets/magi-explains.webp", audio: "assets/magi-new8.mp3",
+              alt: "Colorful chibi Christmas art of Jim, a young South Asian man with warm brown skin, short curly black hair and a clean-shaven face, kneeling gently in front of Della with a tender, reassuring smile and holding her hands, telling her no haircut could make him love her less, while a small wrapped package sits on the table between them in their cozy flat",
+              lines: [
+                "Jim was not angry. He was not surprised, and he was not disappointed.",
+                "His eyes were fixed on Della with a look she could not yet understand.",
+                "I don't think there's anything about a haircut that could make me love you less, he said.",
+                "But if you unwrap that package, you will see why I looked so strange."
+              ] },
+            { img: "assets/magi4.webp", audio: "assets/magi-new9.mp3",
+              alt: "Colorful chibi Christmas art of Della and young Jim, a South Asian couple — Jim with short curly black hair and a clean-shaven face — hugging beside a small Christmas tree, with beautiful tortoiseshell combs and a silver watch chain in open gift boxes",
+              lines: [
+                "Della tore open the package, and gave an ecstatic scream of joy.",
+                "There lay the combs, the beautiful tortoiseshell combs she had worshipped for so long in a shop window.",
+                "She held them to her heart — but the hair that should have worn them was gone.",
+                "Then she remembered Jim's gift, and held out the shining chain in her open palm."
+              ] },
+            { img: "assets/magi-supper.webp", audio: "assets/magi-new10.mp3",
+              alt: "Colorful chibi Christmas art of Della and Jim, a South Asian couple, sitting together at their little table sharing a simple supper by candlelight and laughing warmly, their gift boxes with the tortoiseshell combs and shining watch chain set lovingly aside on a shelf, and a single bright Christmas star shining through the window over the snowy rooftops",
+              lines: [
+                "Jim smiled. I sold the watch to buy your combs, he said.",
+                "Just as Della had sold her hair to buy his chain.",
+                "Let's put our Christmas presents away, and have supper, said Jim.",
+                "Of all who give gifts, these two were the wisest, for they gave what they loved most."
+              ] }
+          ]
+        },
+        {
+          chip: "Story Six",
+          title: "The Fir Tree",
+          aka: "a tale about enjoying the gifts of every day",
+          byline: "by <strong>Hans Christian Andersen</strong> · read aloud by <strong>Wolf</strong><svg class=\"wolf-mark\" viewBox=\"0 0 64 44\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z\"/></svg>",
+          author: "Hans Christian Andersen",
+          intro: "assets/fir-intro.mp3",
+          thumb: "assets/thumb-fir.webp",
+          music: "assets/music-fir.mp3",
+          endLine: "“Rejoice in your youth, and in the gifts of every day.”",
+          pages: [
+            { img: "assets/fir1.webp", audio: "assets/fir1.mp3", sfx: "assets/sfx-birds.mp3",
+              alt: "Colorful chibi Christmas art of a cute little fir tree with a hopeful face standing among tall pines in a sunny forest with birds and butterflies",
+              lines: [
+                "Out in the forest stood a pretty little fir tree, with sunshine and fresh air all around it.",
+                "But the little tree was not happy, for it longed to grow tall like the great pines and firs.",
+                "It did not care for the warm sunshine, or the birds, or the rosy clouds.",
+                "It only thought of growing up."
+              ] },
+            { img: "assets/fir-stork.webp", audio: "assets/fir-new2.mp3",
+              alt: "Colorful chibi Christmas art of the cute little fir tree with a hopeful face looking up in wonder at a tall white stork telling stories in a sunny forest clearing, with two fluffy rabbits hopping nearby and a distant sailing ship glimpsed through the tall pines",
+              lines: [
+                "The hares often jumped right over the little tree, and it did not like being small.",
+                "A stork came walking on his long red legs, and told of warm lands far away.",
+                "He told of great ships on the sea, whose tall masts had once been fir trees.",
+                "Oh, if only I could sail away too! sighed the little tree."
+              ] },
+            { img: "assets/fir-woodcutters.webp", audio: "assets/fir-new3.mp3",
+              alt: "Colorful chibi Christmas art of an autumn forest where golden sunbeams kiss the cute little fir tree and the wind swirls leaves around it, while in the background woodcutters load tall felled fir trees onto a horse-drawn cart and sparrows flutter above, and the little tree watches longingly",
+              lines: [
+                "The sunbeams said, rejoice in the bright sunshine, and be glad you are young.",
+                "The wind kissed the tree, and the dew wept tears over it, but the tree did not understand.",
+                "Every autumn, the woodcutters felled the tallest trees, and carts carried them away.",
+                "Where do they go? the little tree asked. The sparrows told it of splendid rooms and golden stars."
+              ] },
+            { img: "assets/fir-cart.webp", audio: "assets/fir-new4.mp3",
+              alt: "Colorful chibi Christmas art of the freshly cut little fir tree lying trembling on a wooden cart piled with other fir trees, pulled by a horse along a snowy road away from its forest home, while its old tall pine friends wave goodbye in the distance and snowflakes fall",
+              lines: [
+                "One winter, at last, the little tree's turn came.",
+                "The axe struck, and the tree fell to the ground with a sigh.",
+                "It was laid on a cart with other trees, and carried far from its forest home.",
+                "Its branches trembled the whole way. Oh, what would happen next?"
+              ] },
+            { img: "assets/fir2.webp", audio: "assets/fir-new5.mp3",
+              alt: "Colorful chibi Christmas art of the little fir tree decorated with candles, gilded apples and a golden star in a splendid parlor, with a joyful group of children of many different backgrounds dancing around it",
+              lines: [
+                "It was set up in a warm, splendid room, and decorated with gilded apples, gingerbread, and hundreds of red, blue and white candles.",
+                "A golden star was placed at the very top.",
+                "The children danced around it, and the tree thought, tonight I shine in all my splendor!"
+              ] },
+            { img: "assets/fir-story.webp", audio: "assets/fir-new6.mp3",
+              alt: "Colorful chibi Christmas art of Christmas evening in the splendid parlor: the decorated little fir tree stands proud and glowing while a kind old gentleman in an armchair tells a story to a circle of enchanted children of many different backgrounds seated on the rug, all listening with wide eyes in the candlelight",
+              lines: [
+                "All evening, the tree stood proud while the children played and the candles glowed.",
+                "An old gentleman told the children a story, and the tree listened with all its branches.",
+                "Tomorrow will be even finer, thought the tree. Tomorrow they will light me again.",
+                "It never dreamed the brightest night was already behind it."
+              ] },
+            { img: "assets/fir3.webp", audio: "assets/fir-new7.mp3",
+              alt: "Colorful chibi Christmas art of the wistful little fir tree in a dusty attic telling its story to two little mice",
+              lines: [
+                "But the next morning, the tree was carried up to a dark attic and left alone.",
+                "No one came. No one even thought of it.",
+                "In the corner it stood, day after day, remembering the forest and Christmas Eve."
+              ] },
+            { img: "assets/fir-mice.webp", audio: "assets/fir-new8.mp3",
+              alt: "Colorful chibi Christmas art of the wistful little fir tree leaning in a dusty attic corner in a shaft of moonlight, telling its story while two tiny mice sit close in front of it listening with rapt attention, paws folded, beside an old trunk",
+              lines: [
+                "Two little mice came creeping out, and listened while the tree told its story.",
+                "It told of the sunny forest, and of shining in the splendid room.",
+                "The mice thought it a very happy tree. But the tree sighed.",
+                "Spring came, and the withered tree was dragged out into the yard."
+              ] },
+            { img: "assets/fir4.webp", audio: "assets/fir-new9.mp3", sfx: "assets/sfx-fire.mp3",
+              alt: "Colorful chibi Christmas art of a joyful group of children of many different backgrounds playing in a sunny spring yard, one boy wearing a golden star, with a warm fireplace glowing through the cottage window",
+              lines: [
+                "The tree was chopped into small pieces and burned in a bright fire under a great copper kettle.",
+                "It sighed so deeply that each sigh was like a small shot."
+              ] },
+            { img: "assets/fir-finale.webp", audio: "assets/fir-new10.mp3",
+              alt: "Colorful chibi Christmas art of a bright spring morning in a sunny cottage yard: a happy boy stands proudly in the foreground with a big golden star pinned to his chest while other joyful children of many different backgrounds play around him, and a tiny new fir sapling stretches toward the warm sunshine in the garden corner",
+              lines: [
+                "The children played in the yard, and the star that had shone at its top was pinned to one boy's breast.",
+                "Too late, the tree understood: it should have enjoyed the sunshine and the flowers while it had them.",
+                "Rejoice in your youth, it thought, and in the gifts of every day."
+              ] }
+          ]
+        },
+        {
+          chip: "Story Seven",
+          title: "A Christmas Carol",
+          aka: "the tale of Ebenezer Scrooge, who learned to keep Christmas",
+          byline: "by <strong>Charles Dickens</strong> · read aloud by <strong>Wolf</strong><svg class=\"wolf-mark\" viewBox=\"0 0 64 44\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z\"/></svg>",
+          author: "Charles Dickens",
+          intro: "assets/carol-intro.mp3",
+          music: "assets/music-magi.mp3",
+          endLine: "“God bless us, every one!”",
+          pages: [
+            { img: "assets/carol-p1.webp", audio: "assets/carol1.mp3",
+              alt: "Colorful chibi Christmas art of Ebenezer Scrooge, an elderly man with deep brown skin and white curly side hair, counting gold coins at his desk in a cold dark office while his clerk Bob Cratchit shivers at a small desk and snow falls outside the window",
+              lines: [
+                "Ebenezer Scrooge was a squeezing, wrenching, grasping old man, and he sat in his cold counting-house on Christmas Eve.",
+                "His clerk, Bob Cratchit, shivered at a little desk nearby, for Scrooge kept the fire very small.",
+                "Bah! Humbug! said Scrooge, when his nephew wished him a merry Christmas.",
+                "Christmas was nothing but humbug to Scrooge, and he liked it that way."
+              ] },
+            { img: "assets/carol-p2.webp", audio: "assets/carol2.mp3",
+              alt: "Colorful chibi Christmas art of the ghost of Jacob Marley covered in glowing chains floating in Scrooge's dark bedroom while Scrooge, in a burgundy nightcap, cowers in his bed",
+              lines: [
+                "That night, as Scrooge sat alone in his dark, quiet rooms, he heard a clanking of chains upon the stairs.",
+                "Through the door came a ghost, covered with chains, cash-boxes and keys.",
+                "It was Jacob Marley, his old partner, dead these seven years.",
+                "I wear the chain I forged in life, groaned Marley. And you, Ebenezer, are forging one too."
+              ] },
+            { img: "assets/carol-p3.webp", audio: "assets/carol3.mp3",
+              alt: "Colorful chibi Christmas art of the glowing Ghost of Christmas Past holding Scrooge's hand as they look at a lonely young boy reading alone in an old schoolroom",
+              lines: [
+                "You will be haunted by three spirits, Marley told him, and then he faded into the night.",
+                "At one o'clock, a strange child-like spirit appeared, with a bright light shining from its head.",
+                "It was the Ghost of Christmas Past, and it took Scrooge by the hand.",
+                "Come, it said softly. There are shadows of things that have been, and you must see them."
+              ] },
+            { img: "assets/carol-p4.webp", audio: "assets/carol4.mp3",
+              alt: "Colorful chibi Christmas art of a merry Christmas ball with a fiddler and guests of many different backgrounds dancing under garlands, while young Scrooge dances happily among them",
+              lines: [
+                "The spirit showed Scrooge his boyhood schoolroom, where a lonely little boy sat reading all alone at Christmas.",
+                "That lonely boy was Scrooge himself, and the old man's eyes filled with tears.",
+                "Then it showed him a merry ball at old Fezziwig's, where young Ebenezer danced and laughed with everyone.",
+                "You were happy then, said the spirit. What changed you, Ebenezer Scrooge?"
+              ] },
+            { img: "assets/carol-p5.webp", audio: "assets/carol5.mp3",
+              alt: "Colorful chibi Christmas art of the jolly Ghost of Christmas Present in a green robe and holly wreath laughing over a feast table piled with fruit, pudding and bread, holding a glowing torch",
+              lines: [
+                "When the clock struck again, a jolly giant spirit sat waiting, dressed in green, with a wreath of holly on his head.",
+                "It was the Ghost of Christmas Present, and he sprinkled kindness from his glowing torch wherever he went.",
+                "He showed Scrooge streets full of families hurrying home with Christmas dinners, laughing in the snow.",
+                "Come and know me better, man! laughed the spirit, and Scrooge went with him gladly."
+              ] },
+            { img: "assets/carol-p6.webp", audio: "assets/carol6.mp3",
+              alt: "Colorful chibi Christmas art of the Cratchit family's small warm Christmas dinner with a tiny goose on the table, and Tiny Tim, a small boy with a little crutch, smiling on a stool beside his father Bob",
+              lines: [
+                "The spirit took Scrooge to Bob Cratchit's small, warm home, where the family shared a tiny goose and a steaming pudding.",
+                "The smallest of them all was Tiny Tim, who leaned upon a little crutch and smiled at everyone.",
+                "God bless us, every one! said Tiny Tim, from his stool beside his father.",
+                "Scrooge asked if Tiny Tim would live, and the spirit's face grew very sad and quiet."
+              ] },
+            { img: "assets/carol-p7.webp", audio: "assets/carol7.mp3",
+              alt: "Colorful chibi Christmas art of a tall silent hooded spirit pointing at a lonely gravestone in a snowy graveyard while Scrooge kneels in the snow before it",
+              lines: [
+                "Last of all came a tall, silent spirit in a black hooded robe, the Ghost of Christmas Yet to Come.",
+                "It pointed, and Scrooge saw a lonely grave in a snowy churchyard, and no one there to mourn.",
+                "He brushed the snow from the stone and read his own name: Ebenezer Scrooge.",
+                "Spirit! he cried, I am not the man I was. I will change. Tell me I may wipe away this writing!"
+              ] },
+            { img: "assets/carol-p8.webp", audio: "assets/carol8.mp3", sfx: "assets/sfx-bells.mp3",
+              alt: "Colorful chibi Christmas art of Scrooge waking joyful on Christmas morning, leaning out of his window in his nightshirt and burgundy nightcap, calling down to a smiling boy in the snowy street as church bells ring in the sunshine",
+              lines: [
+                "Scrooge woke in his own bed, and the church bells were ringing out a glorious Christmas morning.",
+                "He leaped up laughing and crying all at once. I am as light as a feather, he sang. I am as merry as a schoolboy!",
+                "He leaned out of his window and called to a boy in the snowy street below.",
+                "Run and buy the biggest turkey in the shop, he cried, and have it sent to Bob Cratchit's house!"
+              ] },
+            { img: "assets/carol-p9.webp", audio: "assets/carol9.mp3",
+              alt: "Colorful chibi Christmas art of a warm Christmas dinner party where a laughing Scrooge raises a cup at a festive table with Bob Cratchit's family and Tiny Tim smiling beside him",
+              lines: [
+                "Scrooge dressed in his best clothes and hurried to his nephew's house, where a warm Christmas dinner was waiting.",
+                "Fred welcomed him with open arms, and Scrooge laughed until his cheeks were pink.",
+                "The next morning he gave Bob Cratchit a raise in pay, and became a second father to Tiny Tim.",
+                "And Tiny Tim, who did not die, grew stronger day by day in Scrooge's care."
+              ] },
+            { img: "assets/carol-p10.webp", audio: "assets/carol10.mp3",
+              alt: "Colorful chibi Christmas art of a laughing Scrooge with deep brown skin and white curly side hair carrying a smiling Tiny Tim with his little crutch on his shoulder through a snowy Christmas morning street, holding a huge prize turkey while church bells ring in the golden sunshine",
+              lines: [
+                "Scrooge was better than his word. He did it all, and infinitely more.",
+                "Some people laughed to see the change in him, but he let them laugh, and paid no heed.",
+                "His own heart laughed, and that was quite enough for him.",
+                "And it was always said of him that he knew how to keep Christmas well. God bless us, every one!"
+              ] }
+          ]
+        },
+        {
+          chip: "Story Eight",
+          title: "The Velveteen Rabbit",
+          aka: "or, how toys become real",
+          byline: "by <strong>Margery Williams</strong> · read aloud by <strong>Wolf</strong><svg class=\"wolf-mark\" viewBox=\"0 0 64 44\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z\"/></svg>",
+          author: "Margery Williams",
+          intro: "assets/velveteen-intro.mp3",
+          music: "assets/music-virginia.mp3",
+          endLine: "“Real isn't how you are made. It's a thing that happens to you.”",
+          pages: [
+            { img: "assets/velveteen-p1.webp", audio: "assets/velveteen1.mp3",
+              alt: "Colorful chibi Christmas art of the Boy, a little boy with deep brown skin and short curly black hair in burgundy star pajamas, unwrapping the velveteen rabbit beside a glowing Christmas tree, stockings and a fireplace on Christmas morning",
+              lines: [
+                "On Christmas morning, in the Boy's stocking, there sat a beautiful velveteen rabbit.",
+                "He had soft brown fur, pink satin ears, and a sprig of holly between his paws.",
+                "The Boy was delighted, and played with him all Christmas Day.",
+                "But soon the rabbit was put away in the nursery cupboard with the other toys."
+              ] },
+            { img: "assets/velveteen-p2.webp", audio: "assets/velveteen2.mp3",
+              alt: "Colorful chibi Christmas art inside a nursery toy cupboard at night, where the soft brown velveteen rabbit with pink satin ears sits beside the wise old Skin Horse among the other toys under a crescent moon",
+              lines: [
+                "In the cupboard lived an old Skin Horse, who was wise and gentle, for he had been loved for a very long time.",
+                "The rabbit asked him, what is Real? Is it having things that buzz inside you?",
+                "Real isn't how you are made, said the Skin Horse. It's a thing that happens to you.",
+                "When a child loves you for a long, long time, then you become Real."
+              ] },
+            { img: "assets/velveteen-p3.webp", audio: "assets/velveteen3.mp3",
+              alt: "Colorful chibi Christmas art of the velveteen rabbit and the old Skin Horse talking together tenderly on a patchwork quilt in the moonlit nursery",
+              lines: [
+                "Does it hurt? asked the rabbit. Sometimes, said the Skin Horse, but when you are Real, you don't mind being hurt.",
+                "It doesn't happen all at once, he told him. You become. It takes a long time.",
+                "Generally, by the time you are Real, most of your hair has been loved off, and your eyes drop out.",
+                "But these things don't matter at all, because once you are Real, you can't be ugly."
+              ] },
+            { img: "assets/velveteen-p4.webp", audio: "assets/velveteen4.mp3",
+              alt: "Colorful chibi Christmas art of the Boy fast asleep in bed at night, hugging the velveteen rabbit tight, with a warm star-shaped nightlight glowing beside them",
+              lines: [
+                "One night, the Boy's toy dog was lost, and he could not sleep without a friend to hold.",
+                "Nana put the velveteen rabbit into his arms instead, and the Boy hugged him tight.",
+                "From that night on, the rabbit slept in the Boy's bed and went everywhere the Boy went.",
+                "He rode on the toy horse, he sailed in the toy boat, and he was happy every single day."
+              ] },
+            { img: "assets/velveteen-p5.webp", audio: "assets/velveteen5.mp3", sfx: "assets/sfx-birds.mp3",
+              alt: "Colorful chibi Christmas art of a spring garden where the Boy kneels on the grass playing with the velveteen rabbit among flowers and butterflies",
+              lines: [
+                "When spring came, the Boy took the rabbit out into the garden, and set him on the soft green grass.",
+                "While the Boy picked flowers, two strange furry creatures hopped out of the ferns.",
+                "They were real wild rabbits, and they sniffed at the velveteen rabbit all over.",
+                "Come and play with us! they cried, and danced away on their hind legs."
+              ] },
+            { img: "assets/velveteen-p6.webp", audio: "assets/velveteen6.mp3",
+              alt: "Colorful chibi Christmas art of two wild brown rabbits hopping out of green ferns to sniff at the shy velveteen rabbit sitting on the grass in the garden",
+              lines: [
+                "But the velveteen rabbit had no hind legs to dance with, for he was stuffed with sawdust all in one piece.",
+                "I can't play, he said quietly. I have to stay here with the Boy.",
+                "He isn't real, whispered the wild rabbits. He's just a toy! And away they hopped.",
+                "The rabbit felt very sad, but the Boy came running back and hugged him, and that helped."
+              ] },
+            { img: "assets/velveteen-p7.webp", audio: "assets/velveteen7.mp3",
+              alt: "Colorful chibi Christmas art of the Boy lying ill in bed with rosy fever cheeks, the velveteen rabbit tucked close beside his pillow while a kind elderly doctor listens gently by lamplight",
+              lines: [
+                "Then one summer, the Boy fell ill with scarlet fever, and lay hot and tired in his bed for many days.",
+                "The velveteen rabbit stayed close beside his pillow the whole time, and whispered stories to cheer him.",
+                "At last the fever passed, and the Boy grew well and strong again.",
+                "To the seaside! cried the doctor. The fresh sea air will make him quite himself."
+              ] },
+            { img: "assets/velveteen-p8.webp", audio: "assets/velveteen8.mp3",
+              alt: "Colorful chibi Christmas art of a glowing fairy with golden wings stepping out of a magical flower in a moonlit garden to kiss the velveteen rabbit, with sparkles in the air",
+              lines: [
+                "But the doctor said the nursery toys that had been near the fever must not stay, and the rabbit was put in a sack for the bonfire.",
+                "That night he lay alone in the garden, thinking of the Boy, and of how happy they had been together.",
+                "He thought of the Skin Horse, and of becoming Real, and a tear slid down his velvety cheek.",
+                "It was a real tear, and where it fell, a mysterious flower grew up out of the grass."
+              ] },
+            { img: "assets/velveteen-p9.webp", audio: "assets/velveteen9.mp3",
+              alt: "Colorful chibi Christmas art of a bright spring meadow where the now-real brown rabbit hops joyfully with wild rabbits while the Boy watches from the garden gate with a wondering smile",
+              lines: [
+                "Out of the flower stepped the nursery magic Fairy, the one who takes care of toys that children have loved.",
+                "I have come to make you Real, she said, not to the Boy, but really Real, for everyone to see.",
+                "She kissed the rabbit, and at once he felt his hind legs grow strong and tickly.",
+                "He hopped, and he jumped, and he danced away into the ferns to join the wild rabbits."
+              ] },
+            { img: "assets/velveteen-p10.webp", audio: "assets/velveteen10.mp3",
+              alt: "Colorful chibi Christmas art of the Boy with deep brown skin and short curly black hair kneeling in a spring garden full of tulips and daffodils, face to face and nose to nose with the real soft brown rabbit, both smiling with wonder as butterflies drift above them",
+              lines: [
+                "The next spring, the Boy was playing in the garden when a brown rabbit hopped out and looked at him.",
+                "Why, said the Boy, that rabbit looks just like my old bunny, the one I loved so much.",
+                "And the rabbit twitched his nose and smiled a small, secret rabbit smile.",
+                "For he was Real now, and the Boy who had loved him had made him so."
+              ] }
+          ]
+        },
+        {
+          chip: "Story Nine",
+          title: "The Tailor of Gloucester",
+          aka: "a Christmas tale of a tailor, his cat, and the kind little mice",
+          byline: "by <strong>Beatrix Potter</strong> · read aloud by <strong>Wolf</strong><svg class=\"wolf-mark\" viewBox=\"0 0 64 44\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z\"/></svg>",
+          author: "Beatrix Potter",
+          intro: "assets/tailor-intro.mp3",
+          music: "assets/music-elves.mp3",
+          endLine: "“No more twist!”",
+          pages: [
+            { img: "assets/tailor-p1.webp", audio: "assets/tailor1.mp3",
+              alt: "Colorful chibi Christmas art of the elderly tailor with a grey mustache and round spectacles holding up cherry-red silk outside his cozy shop in a snowy Gloucester street, with a Christmas wreath in the window",
+              lines: [
+                "In the time of swords and periwigs, there lived a tailor in Gloucester who made beautiful clothes.",
+                "He was old and poor, and his shop window was full of lovely scraps of silk and satin.",
+                "Just before Christmas, the Mayor of Gloucester ordered a grand waistcoat for his wedding day.",
+                "It was to be cherry-coloured silk, embroidered with roses and poppies, and finished by Christmas Eve."
+              ] },
+            { img: "assets/tailor-p2.webp", audio: "assets/tailor2.mp3",
+              alt: "Colorful chibi Christmas art of the tailor cutting cherry-red silk waistcoat pieces on his great wooden table with big scissors, by candlelight, with spools of thread all around",
+              lines: [
+                "The tailor cut out the waistcoat on his great table, and snipped and measured until the light faded.",
+                "There were twelve pieces, and pockets, and cuffs, and everything a fine waistcoat needs.",
+                "But when he reached for his spool of cherry twist to sew it all together, the spool was nearly empty.",
+                "No more twist! No more twist! he sighed. He gave his last coins to his cat, Simpkin, to buy food, and one more spool of twist."
+              ] },
+            { img: "assets/tailor-p3.webp", audio: "assets/tailor3.mp3", sfx: "assets/sfx-bells.mp3",
+              alt: "Colorful chibi Christmas art of the tailor lying ill and tired in a great four-poster bed while snow falls outside the window and church bells hang over the snowy rooftops",
+              lines: [
+                "The tailor was ill and tired, so he went home and climbed into his great four-poster bed.",
+                "Outside, the snow fell softly over the rooftops of Gloucester, and the church bells rang for Christmas.",
+                "Simpkin the cat went out into the snowy night with the coins tied carefully in a handkerchief.",
+                "He bought milk, and bread, and sausages, and the spool of cherry twist, just as he was told."
+              ] },
+            { img: "assets/tailor-p5.webp", audio: "assets/tailor4.mp3",
+              alt: "Colorful chibi Christmas art of Simpkin the grey tabby cat putting a spool of red thread into a teapot on a kitchen table, looking secretive, with bread and a covered dish beside him",
+              lines: [
+                "But Simpkin was a mischievous cat, and on his way home he caught a mouse and hid it under a teacup.",
+                "Then, because the tailor had set the other mice free, Simpkin grew cross and secretive.",
+                "He hid the spool of cherry twist away in the teapot, where no one would find it.",
+                "And when the tailor asked for his twist, Simpkin only said, Miaow! and would not tell."
+              ] },
+            { img: "assets/tailor-p6.webp", audio: "assets/tailor5.mp3",
+              alt: "Colorful chibi Christmas art of four tiny mice in little waistcoats standing around the tailor's great table at night, looking at the cut-out cherry-red silk waistcoat pieces laid ready",
+              lines: [
+                "Now, the mice of Gloucester had heard everything, for mice hide in the wainscot and listen at doors.",
+                "They crept into the tailor's empty shop and found the beautiful waistcoat lying cut out on the table.",
+                "The tailor had been kind to them, and the mice wished to help him in return.",
+                "They measured the silk with their whiskers, and fetched their thimbles and their tiny needles."
+              ] },
+            { img: "assets/tailor-p7.webp", audio: "assets/tailor6.mp3",
+              alt: "Colorful chibi Christmas art of tiny mice in little waistcoats sewing the cherry-red waistcoat together by candlelight on the great table, with tiny needles and thimbles, the silk embroidered with roses",
+              lines: [
+                "All night long, by candlelight, the little mice sewed and stitched in the quiet shop.",
+                "They sewed the buttonholes, and the pockets, and the cuffs, neat as neat could be.",
+                "And as they worked, they sang an old, old Christmas song about three ships sailing in.",
+                "Only one buttonhole was left when Simpkin came padding in at midnight, and stopped in amazement."
+              ] },
+            { img: "assets/tailor-p8.webp", audio: "assets/tailor7.mp3",
+              alt: "Colorful chibi Christmas art of Simpkin the grey tabby cat holding a teapot and looking sorry and kind, while a tiny mouse below takes the red thread, in moonlight by the shop window",
+              lines: [
+                "Simpkin watched the mice at their kind work, and his cross heart melted like snow in the sun.",
+                "He lifted the teacup and set his prisoner mouse free, and it scampered off to join the others.",
+                "Then Simpkin fetched the spool of cherry twist out of the teapot, all by himself.",
+                "He laid it on the table beside the waistcoat, and purred, and was sorry for what he had done."
+              ] },
+            { img: "assets/tailor-dawn.webp", audio: "assets/tailor8.mp3",
+              alt: "Colorful chibi Christmas art of the tailor's shop at dawn in pale morning light: the finished cherry-red silk waistcoat embroidered with roses hangs perfect on the wall while four tiny mice in little waistcoats scamper away toward their mouse hole, waving goodbye",
+              lines: [
+                "The mice finished the very last buttonhole with the cherry twist, just as the sky began to pale.",
+                "Then they scampered away to their holes, leaving the waistcoat perfect in every stitch.",
+                "It was embroidered with roses and poppies, and lined with yellow taffeta, fit for any mayor in England.",
+                "Not one stitch was missing, and the tailor still lay ill and dreaming in his bed."
+              ] },
+            { img: "assets/tailor-p9.webp", audio: "assets/tailor9.mp3",
+              alt: "Colorful chibi Christmas art of Christmas morning in the tailor's sunlit shop, the amazed tailor holding up the finished cherry-red silk waistcoat embroidered with roses while Simpkin the cat rubs against his legs purring among wrapped gifts",
+              lines: [
+                "On Christmas morning, the tailor woke feeling better, and hurried to his shop in the frosty light.",
+                "He opened the door, and there hung the waistcoat, finished and beautiful, shining in the window.",
+                "Oh! cried the tailor. What a Christmas gift! Who has done this kindness for me?",
+                "And Simpkin rubbed against his legs and purred, and purred, and purred."
+              ] },
+            { img: "assets/tailor-wedding.webp", audio: "assets/tailor10.mp3",
+              alt: "Colorful chibi Christmas art of a joyful Gloucester street celebration where the Mayor proudly wears the cherry-red silk waistcoat embroidered with roses beneath his mayoral chain, the elderly tailor with a grey mustache and round spectacles smiling proudly beside him while Simpkin the grey tabby cat sits purring and the crowd cheers",
+              lines: [
+                "The Mayor wore the waistcoat at his wedding, and everyone said it was the finest ever seen.",
+                "From that day, the tailor's fortune was made, and orders came to his shop from near and far.",
+                "He made waistcoats with buttonholes so fine that the mice's stitching was talked of for years.",
+                "And every Christmas after, he left crumbs and kindness out for the little mice of Gloucester."
+              ] }
+          ]
+        },
+        {
+          chip: "Story Ten",
+          title: "The Selfish Giant",
+          aka: "a tale of a garden, a wall, and a heart that melted",
+          byline: "by <strong>Oscar Wilde</strong> · read aloud by <strong>Wolf</strong><svg class=\"wolf-mark\" viewBox=\"0 0 64 44\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z\"/></svg>",
+          author: "Oscar Wilde",
+          intro: "assets/giant-intro.mp3",
+          music: "assets/music-fir.mp3",
+          endLine: "“And the child smiled on the Giant, and said, ‘Today you shall be with me in Paradise.’”",
+          pages: [
+            { img: "assets/giant-p1.webp", audio: "assets/giant1.mp3",
+              alt: "Colorful chibi Christmas art of the Giant's beautiful spring garden with blossom trees and flowers, where children of many different backgrounds play happily while birds sing and his castle stands behind them",
+              lines: [
+                "Every afternoon, as they came home from school, the children used to play in the Giant's garden.",
+                "It was a large, lovely garden, with soft green grass, peach trees, and flowers like stars.",
+                "The birds sat in the trees and sang so sweetly that the children stopped their games to listen.",
+                "How happy we are here! they cried to each other, day after day."
+              ] },
+            { img: "assets/giant-p2.webp", audio: "assets/giant2.mp3",
+              alt: "Colorful chibi Christmas art of the angry Giant with warm brown skin and a grey-streaked beard roaring at the children in his garden while workmen build a high stone wall around it",
+              lines: [
+                "But one day the Giant came home from visiting his friend, where he had stayed for seven years.",
+                "He saw the children playing, and his great voice roared, What are you doing here?",
+                "My own garden is my own garden, said the Giant. I will allow nobody to play in it but myself.",
+                "So he built a high wall all around it, and put up a notice-board to keep the children out."
+              ] },
+            { img: "assets/giant-p3.webp", audio: "assets/giant3.mp3", sfx: "assets/sfx-wind.mp3",
+              alt: "Colorful chibi Christmas art of the Giant's garden trapped in winter, with snow, bare trees and two dancing frost sprites, while children watch sadly from outside the stone wall and spring blooms beyond it",
+              lines: [
+                "Then spring came to all the land, but in the Selfish Giant's garden it was still winter.",
+                "The Snow covered the grass with her great white cloak, and the Frost painted the trees silver.",
+                "The North Wind danced and howled about the house, and the Hail rattled on the roof all day.",
+                "I cannot understand why the spring is so late in coming, said the Giant, sadly, from his window."
+              ] },
+            { img: "assets/giant-p4.webp", audio: "assets/giant4.mp3",
+              alt: "Colorful chibi Christmas art of the sad lonely Giant sitting at his castle window looking out at his cold white garden, with a single small bird on the sill and frost on the trees",
+              lines: [
+                "The Giant sat at his window, looking out at his cold, white garden, and grew sadder every day.",
+                "The birds did not sing, for there were no children, and the trees forgot to blossom.",
+                "One pretty little linnet sang outside his window, but the Giant hardly remembered such music.",
+                "He was a very selfish Giant, and his garden was as lonely as his heart."
+              ] },
+            { img: "assets/giant-p5.webp", audio: "assets/giant5.mp3", sfx: "assets/sfx-birds.mp3",
+              alt: "Colorful chibi Christmas art of children of many different backgrounds creeping through a little hole in the garden wall as blossom bursts open on the trees and birds return, while the tiny golden-haired boy walks through in his white tunic",
+              lines: [
+                "One morning, the Giant heard the linnet singing, and it was the loveliest music he had ever heard.",
+                "He sprang out of bed and looked out, and what did he see?",
+                "Through a little hole in the wall, the children had crept back into the garden.",
+                "And on every tree they sat in, blossoms burst open, and the birds began to sing again."
+              ] },
+            { img: "assets/giant-corner.webp", audio: "assets/giant6.mp3",
+              alt: "Colorful chibi Christmas art of one corner of the garden still in winter: a tiny golden-haired boy in a white tunic cries beneath a bare snowy tree he is too small to climb, while blossom blooms all around the rest of the garden and the Giant with warm brown skin and a grey-streaked beard watches sadly from his castle window, his heart melting",
+              lines: [
+                "It was a lovely sight, but in one corner it was still winter, under one bare tree.",
+                "There stood a tiny little boy, too small to climb, crying because he could not reach the branches.",
+                "The Giant's heart melted as he looked out at the little boy.",
+                "How selfish I have been! he said. Now I know why the spring would not come here."
+              ] },
+            { img: "assets/giant-p6.webp", audio: "assets/giant7.mp3",
+              alt: "Colorful chibi Christmas art of the gentle Giant lifting the tiny golden-haired boy up toward a blossoming tree while the other children watch and smile among the spring flowers",
+              lines: [
+                "The Giant crept downstairs very quietly, so as not to frighten the children.",
+                "He lifted the little boy gently in his great hands and set him up in the tree.",
+                "At once the tree broke into blossom, the birds came and sang to him, and the little boy kissed the Giant.",
+                "And the other children saw that the Giant was not wicked now, and they all came running back."
+              ] },
+            { img: "assets/giant-p7.webp", audio: "assets/giant8.mp3",
+              alt: "Colorful chibi Christmas art of the Giant swinging a great axe to knock down the stone garden wall while the children cheer in the spring sunshine",
+              lines: [
+                "Then the Giant took a great axe and knocked the wall down, all of it, stone by stone.",
+                "At twelve o'clock, the people going to market saw the Giant playing with the children in the loveliest garden they had ever seen.",
+                "All day long they played, and in the evening the children came to bid the Giant good-bye.",
+                "But where is your little friend? asked the Giant, for he loved that little boy the best."
+              ] },
+            { img: "assets/giant-p8.webp", audio: "assets/giant9.mp3",
+              alt: "Colorful chibi Christmas art of the old grey-bearded Giant resting in a big armchair in his garden, smiling as children of many different backgrounds play around him among sunflowers",
+              lines: [
+                "Years went by, and the Giant grew old and feeble, and watched the children from a great armchair.",
+                "The garden was beautiful in every season, but the Giant always looked for the little boy he loved.",
+                "One winter morning, he looked out and saw a marvellous sight in the far corner of the garden.",
+                "There stood a tree covered with lovely white blossoms, and beneath it stood the little boy."
+              ] },
+            { img: "assets/giant-p9.webp", audio: "assets/giant10.mp3",
+              alt: "Colorful chibi Christmas art of a spring corner of the garden where a tree is covered in white blossoms and the tiny golden-haired boy holds the old Giant's hand as the Giant kneels in wonder in soft golden light",
+              lines: [
+                "The Giant ran out in great joy, but when he came close, his face grew red with anger.",
+                "For on the little boy's hands and feet were shining marks, like prints of nails.",
+                "Who has dared to wound you? cried the Giant. Tell me, that I may defend you!",
+                "But the child smiled on the Giant, and said, These are the wounds of love."
+              ] },
+            { img: "assets/giant-paradise.webp", audio: "assets/giant11.mp3",
+              alt: "Colorful chibi Christmas art of the old Giant with warm brown skin and a grey-streaked beard lying peacefully beneath a tree covered in white blossoms, covered all over with white flowers, while children of many different backgrounds stand gently around him and birds sing in the soft golden spring sunshine",
+              lines: [
+                "You let me play in your garden today, said the child. Today you shall come with me to my garden, which is Paradise.",
+                "And when the children ran in from school that afternoon, they found the Giant lying beneath the blossom-covered tree, smiling peacefully.",
+                "They covered him all over with white flowers, and the birds sang softly above him in the spring sunshine.",
+                "For the Giant had learned at last how to love, and his long, cold winter was over forever."
+              ] }
+          ]
+        },
+        {
+          chip: "Story Eleven",
+          title: "Babouschka",
+          aka: "the grandmother who still searches on Christmas Eve",
+          byline: "a <strong>Russian folk tale</strong> · read aloud by <strong>Wolf</strong><svg class=\"wolf-mark\" viewBox=\"0 0 64 44\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z\"/></svg>",
+          author: "A Russian folk tale",
+          intro: "assets/babouschka-intro.mp3",
+          music: "assets/music-match.mp3",
+          endLine: "“And the star shone on, above the snowy rooftops.”",
+          pages: [
+            { img: "assets/babouschka-p1.webp", audio: "assets/babouschka1.mp3", sfx: "assets/sfx-wind.mp3",
+              alt: "Colorful chibi Christmas art of Babouschka, an elderly grandmother with silver hair in a bun and a red headscarf, sweeping her tidy cottage doorway at night while a great bright star shines over the snowy village rooftops",
+              lines: [
+                "In a small village in Russia, covered deep in snow, lived an old grandmother named Babouschka.",
+                "Her little cottage was the tidiest in the village, and she swept and dusted it from morning till night.",
+                "She had no family of her own, and she worked so hard at her house that she had time for little else.",
+                "On this night, a great bright star rose over the village, shining more brightly than any star before."
+              ] },
+            { img: "assets/babouschka-p2.webp", audio: "assets/babouschka2.mp3",
+              alt: "Colorful chibi Christmas art of three wise kings, one with deep brown skin in a gold robe, one in a teal robe and turban, and one in a burgundy robe, standing at a snowy cottage door holding glowing gifts under a bright star",
+              lines: [
+                "Late that evening, there came a knocking at Babouschka's door, loud and eager in the frosty air.",
+                "She opened it, and there stood three travellers in rich robes, with gifts of gold in their hands.",
+                "They were kings from far away, following the great star across the snowy world.",
+                "We have come to find a newborn King, they said, and the star is leading us to him."
+              ] },
+            { img: "assets/babouschka-p3.webp", audio: "assets/babouschka3.mp3",
+              alt: "Colorful chibi Christmas art inside a cozy cottage where two of the wise kings show Babouschka their glowing boxes of gold beside a crackling fireplace while she listens in wonder",
+              lines: [
+                "The kings warmed themselves by Babouschka's fire and told her all about the child they sought.",
+                "He is born to bring peace and love to the whole world, they said, and we carry him our finest gifts.",
+                "Come with us, Babouschka, they begged. You shall see the little King with your own eyes.",
+                "But Babouschka looked at her unswept floor and her unwashed dishes, and shook her head."
+              ] },
+            { img: "assets/babouschka-p4.webp", audio: "assets/babouschka4.mp3",
+              alt: "Colorful chibi Christmas art of Babouschka waving goodbye with her broom as two of the wise kings walk away into the snowy night with lanterns, following the bright star",
+              lines: [
+                "I cannot come tonight, she said. My house is not tidy. I will finish my work and follow you tomorrow.",
+                "The kings bowed kindly, and went out into the night, following the star over the snow.",
+                "Babouschka watched their lanterns grow small and far away, until the dark closed around them.",
+                "Then she went back to her sweeping, but somehow the cottage felt colder than before."
+              ] },
+            { img: "assets/babouschka-p5.webp", audio: "assets/babouschka5.mp3",
+              alt: "Colorful chibi Christmas art of Babouschka packing a basket with cakes and gifts at her table before dawn, with little wooden horses, a jar of honey and her lit lantern beside her",
+              lines: [
+                "All night, Babouschka could not sleep for thinking of the little King and the shining star.",
+                "Before dawn she jumped up. What a foolish old woman I am! she cried. I must go at once!",
+                "She filled a basket with gifts for the child: sweet cakes, warm socks, a wooden horse, and honey.",
+                "Then she wrapped herself in her warmest shawl, took her lantern, and set out into the snow."
+              ] },
+            { img: "assets/babouschka-p6.webp", audio: "assets/babouschka6.mp3",
+              alt: "Colorful chibi Christmas art of Babouschka walking through deep snow between villages with her swinging lantern and a basket of gifts, asking a kind villager in a fur hat the way",
+              lines: [
+                "Babouschka walked from village to village, asking everyone she met about the newborn King.",
+                "Have you seen the three kings? she asked. Has the star stopped above your town?",
+                "People shook their heads kindly, and gave her bread for her journey, but no one could tell her the way.",
+                "Still she walked on, through the deep snow, with her lantern swinging and her basket on her arm."
+              ] },
+            { img: "assets/babouschka-p7.webp", audio: "assets/babouschka7.mp3",
+              alt: "Colorful chibi Christmas art of Babouschka tiptoeing inside a dark cottage to leave a wrapped gift beside a sleeping child in a wooden bed, under a crescent moon window",
+              lines: [
+                "Whenever Babouschka found a cottage where children slept, she would stop and tiptoe inside.",
+                "Perhaps the little King is here, she would whisper, and look at every sleeping face.",
+                "It was never him, but she always left a gift from her basket beside each sleeping child.",
+                "A cake here, a wooden horse there, and warm socks for a child with cold feet."
+              ] },
+            { img: "assets/babouschka-p8.webp", audio: "assets/babouschka8.mp3",
+              alt: "Colorful chibi Christmas art of an older Babouschka with a walking stick setting out on Christmas Eve with her basket and lantern under the bright star, a snowy town behind her",
+              lines: [
+                "The snow melted and came again, and the years rolled by like the seasons of the snow.",
+                "Babouschka grew older, but every Christmas Eve she still set out with her basket and her lantern.",
+                "She searched the snowy roads and the quiet villages, always looking for the little King.",
+                "And everywhere she went, she left gifts for the children, in case one of them was him."
+              ] },
+            { img: "assets/babouschka-p9.webp", audio: "assets/babouschka9.mp3", sfx: "assets/sfx-bells.mp3",
+              alt: "Colorful chibi Christmas art of Christmas morning in a snowy village square, where happy children of many different backgrounds hold small gifts while Babouschka smiles warmly in the snow and the star shines above",
+              lines: [
+                "And so, the story says, Babouschka searches still, on every Christmas Eve, all over the snowy land.",
+                "Children wake on Christmas morning and find her gifts, and no one can say quite how they came.",
+                "She never found the little King in the way she expected, all those years ago.",
+                "But in every gift she gave, and every child she warmed, she found a piece of him after all."
+              ] },
+            { img: "assets/babouschka-p10.webp", audio: "assets/babouschka10.mp3",
+              alt: "Colorful chibi Christmas art of a snowy village lane at dawn: a small wrapped gift sits on a cottage doorstep while Babouschka, an elderly grandmother with silver hair in a bun and a red headscarf, walks away with her lantern and basket under the great bright star shining above the snowy rooftops",
+              lines: [
+                "So if you wake one Christmas morning and find a small gift that nobody remembers leaving,",
+                "Perhaps old Babouschka passed your way in the night, with her lantern and her basket.",
+                "And perhaps, wherever she is, the star still shines for her above the snowy rooftops.",
+                "For love that goes out searching, children, is never, ever lost. Good night, and merry Christmas."
+              ] }
+          ]
+        },
+        {
+          chip: "Story Twelve",
+          title: "The Snow Queen",
+          aka: "a tale of a brave girl, a boy with ice in his heart, and the love that melted it",
+          byline: "by <strong>Hans Christian Andersen</strong> · read aloud by <strong>Wolf</strong><svg class=\"wolf-mark\" viewBox=\"0 0 64 44\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M3.8 9.8 L11.8 7.4 L13.6 6 L15.4 1.4 C15.7 0.6 16.7 0.5 17.2 1.3 L19.4 5.8 C22.4 7.4 24.8 9.6 27 12.4 C29.4 15.2 31.2 16.5 34.2 16.9 C39.2 17.5 44.5 17.3 48.9 16.3 C52.7 13.3 56.9 10.1 60 8.3 C61.2 7.6 62.3 8.5 61.9 10 C60.9 14.4 58 19 54 22.1 C53.2 22.7 52.3 23.3 51.5 23.8 C51.9 28.4 52 33.5 51.8 38.7 C51.8 39.6 51.1 40.2 50.2 40.1 L47.9 39.9 C47.2 39.8 46.7 39.3 46.7 38.6 C46.6 34.5 46.1 30.8 45 27.8 C39 29 31.9 29.1 26.3 28.1 C26.6 32 26.7 35.8 26.6 38.9 C26.6 39.7 25.8 40.3 25 40.2 L22.7 40 C22 39.9 21.5 39.4 21.5 38.7 C21.4 34.7 20.9 31 19.9 27.7 C19.1 25.1 18.8 22.4 19.3 19.8 C16.6 17.9 13.9 15.8 11.4 13.8 L4.6 12.4 C3.7 12.2 3.3 11.2 3.8 10.5 Z\"/></svg>",
+          author: "Hans Christian Andersen",
+          intro: "assets/snowqueen-intro.mp3",
+          music: "assets/music-virginia.mp3",
+          endLine: "“And their hearts were warm, for love had melted the ice.”",
+          pages: [
+            { img: "assets/snowqueen-p1.webp", audio: "assets/snowqueen1.mp3",
+              alt: "Colorful chibi Christmas art of Gerda, a little girl with warm brown skin and long black hair in two braids tied with red ribbons, and Kai, a little boy with light tan skin and straight black hair in a blue coat and red scarf, sitting among red roses in a window box between two little cottage windows while their kind grandmother with silver hair in a bun reads them a storybook",
+              lines: [
+                "In a big town, in two little houses side by side, there lived two children who loved each other dearly: Kai and Gerda.",
+                "They were not brother and sister, but they were as close as if they had been, and they played together every day.",
+                "Between their windows grew a box of beautiful roses, and in summer the children sat among the flowers while Grandmother read to them.",
+                "And Grandmother told them, when the winter comes, the Snow Queen flies over the town, and her kisses are colder than ice."
+              ] },
+            { img: "assets/snowqueen-p2.webp", audio: "assets/snowqueen2.mp3",
+              alt: "Colorful chibi Christmas art of Kai rubbing his eye in pain as a tiny glittering splinter of a broken magic mirror sparkles in the air beside his face, while Gerda reaches toward him with a worried look, red roses in the window box behind them",
+              lines: [
+                "Long ago, a wicked troll had made a magic mirror that made everything good look small and ugly, and one day the mirror shattered into a million pieces.",
+                "The tiny splinters flew all over the world, and one winter day, a splinter as small as a grain of sand flew into Kai's eye.",
+                "Another splinter pierced his heart, and little by little, his kind heart began to turn to ice.",
+                "Now the roses looked ugly to Kai, and he laughed at Gerda's games, and his words grew cold and sharp, and Gerda did not know why."
+              ] },
+            { img: "assets/snowqueen-p3.webp", audio: "assets/snowqueen3.mp3", sfx: "assets/sfx-wind.mp3",
+              alt: "Colorful chibi Christmas art of the tall, beautiful Snow Queen with very pale skin and long flowing white hair, wearing a sparkling white and ice-blue gown and a crown of icicles, riding in a grand white sleigh through a snowy town square at dusk, while Kai rides his small wooden sled tied behind her sleigh, snow swirling all around",
+              lines: [
+                "That winter, Kai took his little sled to the great square, where the snow was falling thick and fast.",
+                "A grand white sleigh drove by, and in it sat a tall, beautiful lady, all in sparkling white, with a crown of glittering ice.",
+                "It was the Snow Queen. Kai tied his little sled to her great sleigh, and away they flew, over the town and far into the snowy night.",
+                "She kissed his forehead, and the kiss was colder than ice, and Kai forgot Gerda, and Grandmother, and home, all at once."
+              ] },
+            { img: "assets/snowqueen-p4.webp", audio: "assets/snowqueen4.mp3",
+              alt: "Colorful chibi Christmas art of Gerda standing at a green riverbank in spring, holding out her shiny red shoes toward the water, with a small wooden boat waiting among the reeds and cherry trees in blossom",
+              lines: [
+                "When spring came and Kai did not come home, everyone said he must be lost, and poor Gerda cried and cried.",
+                "I will find him, she said. She put on her new red shoes, the prettiest she had, and went down to the river all alone.",
+                "Dear river, she cried, have you taken my Kai? I will give you my red shoes if you give him back to me.",
+                "She threw the shoes into the water, climbed into a little boat among the reeds, and the river carried her far, far away."
+              ] },
+            { img: "assets/snowqueen-p5.webp", audio: "assets/snowqueen5.mp3",
+              alt: "Colorful chibi Christmas art of Gerda with her eyes closed in a magical garden of enormous colorful flowers, while a kind old woman in a sun hat combs Gerda's hair with a golden comb, a small rose bush blooming in the foreground",
+              lines: [
+                "The boat drifted to a garden full of flowers of every colour, where a kind old woman came out of her cottage to meet her.",
+                "The old woman combed Gerda's hair with a golden comb, and the combing made Gerda forget Kai, little by little, and she stayed in the garden.",
+                "But the old woman hid the roses away, for roses would have reminded Gerda of home.",
+                "One day Gerda's tears fell on the bare ground, and up sprang a rose bush, blooming — and all at once, she remembered Kai, and ran out of the garden gate."
+              ] },
+            { img: "assets/snowqueen-p6.webp", audio: "assets/snowqueen6.mp3",
+              alt: "Colorful chibi Christmas art of Gerda curtseying in a grand palace hall before a kind young Prince and Princess on their thrones, a black crow perched on the windowsill and a golden coach waiting outside the window",
+              lines: [
+                "On the road, Gerda met a crow, who told her of a clever Princess who had just chosen a Prince — and the Prince looked just like Kai!",
+                "The crow led her to the palace, and Gerda told the Prince and Princess her whole story, with tears in her eyes.",
+                "It was not Kai, but the Prince and Princess were kind, and they gave Gerda warm stockings, boots, and a beautiful muff.",
+                "And they lent her their golden coach, with servants and horses, so she could travel on and search for Kai."
+              ] },
+            { img: "assets/snowqueen-p7.webp", audio: "assets/snowqueen7.mp3",
+              alt: "Colorful chibi Christmas art of a dark pine forest at night, where a wild little robber girl with deep brown skin and curly black hair in a fur-trimmed coat holds Gerda's hand kindly beside a campfire, a friendly reindeer with big antlers and a red harness standing beside them",
+              lines: [
+                "But in the dark forest, robbers stopped the golden coach and carried Gerda to their castle among the pine trees.",
+                "There lived a wild little robber girl, with a knife at her belt and a hundred pigeons in the rafters, and a great reindeer named Ba.",
+                "Gerda told her story, and the robber girl listened, and for once her fierce little heart was touched.",
+                "You shall not stay here, she said. Ba shall carry you to the Snow Queen's palace, far in the north — and she set Gerda on the reindeer's back."
+              ] },
+            { img: "assets/snowqueen-p8.webp", audio: "assets/snowqueen8.mp3",
+              alt: "Colorful chibi Christmas art of the friendly reindeer with big antlers galloping across snowy hills under the dancing northern lights, carrying Gerda on its back toward a small snowy hut with smoke rising from its chimney",
+              lines: [
+                "The reindeer ran and ran, over snow and ice, under the dancing northern lights, until they came to the land of Lapland.",
+                "There a kind Lapp woman warmed Gerda and wrote a message on a dried fish for her friend, the wise Finn woman, farther north.",
+                "The Finn woman read the message and shook her head. I can give Gerda no power greater than she has already, she said.",
+                "Her strength is in her heart, for it is a kind, loving, innocent heart — and that is stronger than any magic."
+              ] },
+            { img: "assets/snowqueen-p9.webp", audio: "assets/snowqueen9.mp3", sfx: "assets/sfx-wind.mp3",
+              alt: "Colorful chibi Christmas art inside a vast sparkling palace of ice with tall icy windows, where Kai sits alone on a frozen lake floor pushing flat pieces of ice about, looking cold and sad, while Gerda stands in the icy doorway in her red dress with tears on her cheeks",
+              lines: [
+                "At last the reindeer brought Gerda to the Snow Queen's great palace, with walls of driven snow and windows of ice.",
+                "Inside, on a frozen lake, sat Kai, all blue and cold, pushing flat pieces of ice about, and trying to spell a word.",
+                "The Snow Queen had flown away, and Kai did not look up. He did not know Gerda at all.",
+                "Gerda ran to him and threw her arms around his neck, and wept hot, loving tears upon his chest."
+              ] },
+            { img: "assets/snowqueen-p10.webp", audio: "assets/snowqueen10.mp3", sfx: "assets/sfx-bells.mp3",
+              alt: "Colorful chibi Christmas art of Gerda hugging Kai inside the sparkling ice palace as warm golden light glows from their hug and melts the ice around them in dripping sparkles, Kai looking up at her with wonder, his cold face rosy and warm again, both children laughing with happy tears",
+              lines: [
+                "Her warm tears fell straight into Kai's heart, and melted the lump of ice there, and washed the splinter out of his eye.",
+                "Kai looked up — and he knew her! Gerda! he cried, my own dear Gerda! Where have you been all this time?",
+                "They laughed and cried and danced together, and even the pieces of ice danced for joy around them.",
+                "Hand in hand they walked home to Grandmother and the roses, and the summer was warm, and their hearts were warm, for love had melted the ice."
+              ] }
+          ]
+        }
+      ];
+
+      var narrator = document.getElementById("narrator");
+      var music = document.getElementById("music");
+      var sfxEl = document.getElementById("sfx");
+      music.volume = 0.85;
+      sfxEl.volume = 0.8;
+      var verseEl = document.getElementById("verse");
+      var pageImg = document.getElementById("pageImg");
+      var pageNum = document.getElementById("pageNum");
+      var playBtn = document.getElementById("playBtn");
+      var prevBtn = document.getElementById("prevBtn");
+      var nextBtn = document.getElementById("nextBtn");
+      var seek = document.getElementById("seek");
+      var tCur = document.getElementById("tCur");
+      var tDur = document.getElementById("tDur");
+      var statusEl = document.getElementById("status");
+      var endCard = document.getElementById("endCard");
+      var endLineEl = document.getElementById("endLine");
+      var dotsEl = document.getElementById("dots");
+      var shelfEl = document.getElementById("shelf");
+      var chipEl = document.getElementById("chip");
+      var titleEl = document.getElementById("storyTitle");
+      var akaEl = document.getElementById("aka");
+      var bylineEl = document.getElementById("byline");
+
+      var storyIdx = 0;
+      var current = -1;          // -1 = intro, 0..n = pages of current story
+      var wordSpans = [];
+      var wordStarts = [];       // seconds, per word of current page
+      var rafId = null;
+      var pendingTimer = null;   // breath + auto-turn timer
+      var farewellTimer = null;  // delay before the farewell card pops up
+      var sfxTimer = null;       // delay before a page's sound effect
+      var sfxPlayed = false;     // sound effect already played for this track
+      var autoFlow = false;      // true while the story is playing through
+      var continuousPlay = false; // true when stories should play one after another
+
+      function story() { return STORIES[storyIdx]; }
+      function pages() { return story().pages; }
+
+      function fmt(s) {
+        if (!isFinite(s) || s < 0) s = 0;
+        var m = Math.floor(s / 60), r = Math.floor(s % 60);
+        return m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function wordWeight(w) {
+        var weight = Math.max(w.length, 1);
+        var last = w.charAt(w.length - 1);
+        if (last === "," || last === ";") weight += 2.5;
+        if (last === "." || last === "!" || last === "?") weight += 4.5;
+        if (w.indexOf("—") !== -1) weight += 2;
+        return weight;
+      }
+
+      function buildVerse(page) {
+        verseEl.innerHTML = "";
+        wordSpans = [];
+        page.lines.forEach(function (line) {
+          var lineEl = document.createElement("span");
+          lineEl.className = "line";
+          line.split(" ").forEach(function (word, i, arr) {
+            var s = document.createElement("span");
+            s.className = "w";
+            s.textContent = word;
+            s.addEventListener("click", function () { seekToWord(s); });
+            lineEl.appendChild(s);
+            wordSpans.push(s);
+            if (i < arr.length - 1) lineEl.appendChild(document.createTextNode(" "));
+          });
+          verseEl.appendChild(lineEl);
+        });
+      }
+
+      function computeStarts() {
+        wordStarts = [];
+        var dur = narrator.duration;
+        if (!isFinite(dur) || dur <= 0 || wordSpans.length === 0) return;
+        var weights = wordSpans.map(function (s) { return wordWeight(s.textContent); });
+        var total = weights.reduce(function (a, b) { return a + b; }, 0);
+        var acc = 0;
+        weights.forEach(function (w) {
+          wordStarts.push((acc / total) * dur);
+          acc += w;
+        });
+      }
+
+      function paintHighlight() {
+        var t = narrator.currentTime;
+        var active = -1;
+        for (var i = 0; i < wordStarts.length; i++) {
+          if (t >= wordStarts[i]) active = i; else break;
+        }
+        wordSpans.forEach(function (s, i) {
+          s.classList.toggle("read", i < active);
+          s.classList.toggle("now", i === active);
+        });
+      }
+
+      function tick() {
+        paintHighlight();
+        if (isFinite(narrator.duration) && narrator.duration > 0) {
+          seek.value = (narrator.currentTime / narrator.duration) * 100;
+          tCur.textContent = fmt(narrator.currentTime);
+        }
+        if (!narrator.paused && !narrator.ended) rafId = requestAnimationFrame(tick);
+      }
+
+      function seekToWord(span) {
+        var i = wordSpans.indexOf(span);
+        if (i >= 0 && wordStarts[i] != null) {
+          narrator.currentTime = wordStarts[i] + 0.01;
+          paintHighlight();
+        }
+      }
+
+      function clearPending() {
+        if (pendingTimer) { clearTimeout(pendingTimer); pendingTimer = null; }
+      }
+
+      function buildDots() {
+        dotsEl.innerHTML = "";
+        pages().forEach(function (_, i) {
+          var d = document.createElement("button");
+          d.textContent = i + 1;
+          d.setAttribute("aria-label", "Go to page " + (i + 1));
+          d.addEventListener("click", function () {
+            autoFlow = false;
+            narrator.pause();
+            loadTrack(i, false);
+          });
+          dotsEl.appendChild(d);
+        });
+      }
+
+      function loadTrack(index, autoplay) {
+        clearPending();
+        if (farewellTimer) { clearTimeout(farewellTimer); farewellTimer = null; }
+        hideFarewell();
+        if (sfxTimer) { clearTimeout(sfxTimer); sfxTimer = null; }
+        sfxPlayed = false;
+        if (!sfxEl.paused) sfxEl.pause();
+        current = index;
+        endCard.classList.remove("on");
+        if (index === -1) {
+          narrator.src = story().intro;
+          pageNum.textContent = "Introduction";
+        } else {
+          var page = pages()[index];
+          pageImg.src = page.img;
+          pageImg.alt = page.alt;
+          buildVerse(page);
+          narrator.src = page.audio;
+          pageNum.textContent = "Page " + (index + 1) + " of " + pages().length;
+        }
+        wordStarts = [];
+        seek.value = 0; tCur.textContent = "0:00"; tDur.textContent = "0:00";
+        prevBtn.disabled = index <= 0;
+        nextBtn.disabled = index >= pages().length - 1;
+        Array.prototype.forEach.call(dotsEl.children, function (d, i) {
+          d.classList.toggle("here", i === index);
+        });
+        statusEl.textContent = index === -1 ? "Wolf introduces the story…" : "";
+        if (index >= 0 && index < pages().length - 1) {
+          // Warm the next page's picture so turning the page never waits on a
+          // download — the picture box keeps its shape and the page stays put.
+          var warm = new Image();
+          warm.src = pages()[index + 1].img;
+        }
+        if (autoplay) {
+          var p = narrator.play();
+          if (p && p.catch) p.catch(function () { setPlayingUI(false); });
+        }
+      }
+
+      function loadStory(idx) {
+        autoFlow = false;
+        narrator.pause();
+        storyIdx = idx;
+        var st = story();
+        chipEl.textContent = st.chip;
+        titleEl.textContent = st.title;
+        akaEl.textContent = st.aka;
+        akaEl.style.display = st.aka ? "" : "none";
+        bylineEl.innerHTML = st.byline;
+        endLineEl.textContent = st.endLine;
+        music.src = st.music;
+        document.title = st.title + " — Wolf Read-Along";
+        Array.prototype.forEach.call(shelfEl.children, function (c, i) {
+          c.classList.toggle("here", i === idx);
+        });
+        buildDots();
+        buildVerse(st.pages[0]);
+        pageImg.src = st.pages[0].img;
+        pageImg.alt = st.pages[0].alt;
+        loadTrack(-1, false);
+      }
+
+      function setPlayingUI(playing) {
+        playBtn.classList.toggle("playing", playing);
+      }
+
+      narrator.addEventListener("loadedmetadata", function () {
+        tDur.textContent = fmt(narrator.duration);
+        if (current >= 0) computeStarts();
+      });
+      narrator.addEventListener("play", function () {
+        setPlayingUI(true);
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(tick);
+        if (music.paused) {
+          var mp = music.play();
+          if (mp && mp.catch) mp.catch(function () {});
+        }
+        if (current >= 0 && !sfxPlayed && narrator.currentTime < 1) {
+          var pg = pages()[current];
+          if (pg && pg.sfx) {
+            sfxPlayed = true;
+            sfxTimer = setTimeout(function () {
+              if (!narrator.paused) {
+                sfxEl.src = pg.sfx;
+                var sp = sfxEl.play();
+                if (sp && sp.catch) sp.catch(function () {});
+              }
+            }, 600);
+          }
+        }
+      });
+      narrator.addEventListener("pause", function () {
+        setPlayingUI(false);
+        cancelAnimationFrame(rafId);
+        paintHighlight();
+        if (!music.paused) music.pause();
+        if (!sfxEl.paused) sfxEl.pause();
+      });
+      narrator.addEventListener("ended", function () {
+        setPlayingUI(false);
+        cancelAnimationFrame(rafId);
+        wordSpans.forEach(function (s) { s.classList.add("read"); s.classList.remove("now"); });
+        if (!autoFlow) return;
+        if (current === -1) {
+          loadTrack(0, true);
+          return;
+        }
+        if (current < pages().length - 1) {
+          statusEl.textContent = "";
+          pendingTimer = setTimeout(function () {
+            if (autoFlow) loadTrack(current + 1, true);
+          }, 1000); // one quiet breath before the story flows on
+        } else {
+          statusEl.textContent = "";
+          var isFinalStory = storyIdx === STORIES.length - 1;
+          if (continuousPlay && !isFinalStory) {
+            // Continuous play: after a breath, move on to the next story and
+            // start it playing on its own, all the way through the shelf.
+            var nextIdx = storyIdx + 1;
+            pendingTimer = setTimeout(function () {
+              if (!continuousPlay || !autoFlow) return;
+              loadStory(nextIdx);
+              autoFlow = true;
+              var p = narrator.play();
+              if (p && p.catch) p.catch(function () { setPlayingUI(false); });
+            }, 1400);
+            return;
+          }
+          pendingTimer = setTimeout(function () {
+            if (!music.paused) music.pause();
+            endCard.classList.add("on");
+            if (isFinalStory) {
+              // The very end of the whole collection: Wolf's farewell card pops up.
+              farewellTimer = setTimeout(showFarewell, 2800);
+            }
+          }, 1000);
+        }
+      });
+
+      seek.addEventListener("input", function () {
+        if (isFinite(narrator.duration) && narrator.duration > 0) {
+          narrator.currentTime = (seek.value / 100) * narrator.duration;
+          paintHighlight();
+        }
+      });
+
+      playBtn.addEventListener("click", function () {
+        if (narrator.paused) {
+          autoFlow = true;
+          var p = narrator.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          autoFlow = false;
+          clearPending();
+          narrator.pause();
+        }
+      });
+      prevBtn.addEventListener("click", function () {
+        autoFlow = false;
+        narrator.pause();
+        if (current > 0) loadTrack(current - 1, false);
+      });
+      nextBtn.addEventListener("click", function () {
+        autoFlow = false;
+        narrator.pause();
+        if (current < pages().length - 1) loadTrack(current + 1, false);
+      });
+
+      document.getElementById("againBtn").addEventListener("click", function () {
+        autoFlow = true;
+        loadTrack(-1, true);
+      });
+
+      // Continuous play toggle: when on, each story hands off to the next.
+      var contBtn = document.getElementById("contBtn");
+      var contState = document.getElementById("contState");
+      contBtn.addEventListener("click", function () {
+        continuousPlay = !continuousPlay;
+        contBtn.classList.toggle("on", continuousPlay);
+        contBtn.setAttribute("aria-pressed", continuousPlay ? "true" : "false");
+        contState.textContent = continuousPlay ? "On" : "Off";
+      });
+
+      // Build the library shelf.
+      STORIES.forEach(function (st, i) {
+        var b = document.createElement("button");
+        var img = document.createElement("img");
+        img.src = st.thumb || st.pages[0].img;
+        img.alt = "";
+        var num = document.createElement("span");
+        num.className = "s-num";
+        num.textContent = st.chip;
+        var t = document.createElement("span");
+        t.className = "s-title";
+        t.textContent = st.title;
+        var a = document.createElement("span");
+        a.className = "s-author";
+        a.textContent = st.author + " · " + st.pages.length + (st.pages.length === 1 ? " page" : " pages");
+        b.appendChild(img); b.appendChild(num); b.appendChild(t); b.appendChild(a);
+        b.setAttribute("aria-label", "Read " + st.title);
+        b.addEventListener("click", function () {
+          loadStory(i);
+          document.getElementById("reader").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        shelfEl.appendChild(b);
+      });
+
+      // The Ink & Remedy farewell: a final art card that pops up at the very
+      // end of the collection, with Wolf himself reading the message aloud.
+      var farewellAudio = document.getElementById("farewellAudio");
+      var farewellBtn = document.getElementById("farewellBtn");
+      var farewellLabel = document.getElementById("farewellBtnLabel");
+      var farewellPop = document.getElementById("farewellPop");
+
+      function showFarewell() {
+        farewellTimer = null;
+        farewellPop.classList.add("on");
+        autoFlow = false;
+        clearPending();
+        narrator.pause();
+        if (!music.paused) music.pause();
+        farewellAudio.currentTime = 0;
+        var fp = farewellAudio.play();
+        if (fp && fp.catch) fp.catch(function () {});
+      }
+      function hideFarewell() {
+        if (!farewellPop.classList.contains("on")) return;
+        farewellPop.classList.remove("on");
+        if (!farewellAudio.paused) farewellAudio.pause();
+      }
+      farewellBtn.addEventListener("click", function () {
+        if (farewellAudio.paused) {
+          autoFlow = false;
+          clearPending();
+          narrator.pause();
+          var fp = farewellAudio.play();
+          if (fp && fp.catch) fp.catch(function () {});
+        } else {
+          farewellAudio.pause();
+        }
+      });
+      document.getElementById("farewellCloseBtn").addEventListener("click", hideFarewell);
+      document.getElementById("farewellOpenBtn").addEventListener("click", showFarewell);
+      document.getElementById("wolfMsgBtn").addEventListener("click", function () {
+        showFarewell();
+        farewellPop.scrollTop = 0;
+      });
+      farewellPop.addEventListener("click", function (e) { if (e.target === farewellPop) hideFarewell(); });
+      farewellAudio.addEventListener("play", function () { farewellLabel.textContent = "Pause the message"; });
+      farewellAudio.addEventListener("pause", function () { farewellLabel.textContent = "Hear our message"; });
+      farewellAudio.addEventListener("ended", function () {
+        farewellLabel.textContent = "Hear our message again";
+      });
+
+      // Gentle snow falling over the stories.
+      (function () {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var box = document.getElementById("snow");
+        for (var i = 0; i < 22; i++) {
+          var f = document.createElement("span");
+          f.textContent = "❄";
+          f.style.left = (Math.random() * 100) + "vw";
+          f.style.fontSize = (9 + Math.random() * 12) + "px";
+          f.style.animationDuration = (11 + Math.random() * 14) + "s";
+          f.style.animationDelay = (-Math.random() * 20) + "s";
+          box.appendChild(f);
+        }
+      })();
+
+      // Open on Story One, ready on its introduction — press play and Wolf
+      // begins, then turns to page 1 on his own.
+      loadStory(0);
+    </script>
+  </body>
+</html>
